@@ -1,0 +1,502 @@
+{
+ "episode": "ep03",
+ "title": "Your laptop has two kinds of core. Does Linux use them well?",
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.93,
+ "gap": 0.6,
+ "tail": 11,
+ "beats": [
+  {
+   "id": "b01",
+   "chapter": "",
+   "scene": "scaling",
+   "p": {
+    "modes": [
+     "int"
+    ]
+   },
+   "text": "The box says twelve threads. So I ran twelve copies of the same job at once, expecting something near twelve times the work of one. I got six point three.",
+   "visual": "scaling curve for the integer job against the ideal line",
+   "sfx": [
+    [
+     0.85,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "chapter": "",
+   "scene": "scaling",
+   "p": {
+    "modes": [
+     "int",
+     "vec"
+    ]
+   },
+   "text": "Then I changed the job. Same laptop, same twelve copies, different arithmetic. This time twelve threads did the work of about three. Nothing is wrong with the laptop. The number on the box counts things that are not equal, and how unequal they are depends on what you ask them to do.",
+   "visual": "second curve for the vector job, far below the first"
+  },
+  {
+   "id": "b03",
+   "chapter": "",
+   "scene": "title",
+   "p": {
+    "title": [
+     "Your laptop has two kinds of core.",
+     "Does Linux use them well?"
+    ],
+    "sub": "three workloads, twelve threads, every clock speed recorded"
+   },
+   "text": "Your laptop has two kinds of core. Does Linux use them well?",
+   "visual": "title card",
+   "sfx": [
+    [
+     0.1,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b04",
+   "chapter": "The question",
+   "scene": "bullets",
+   "p": {
+    "head": "By the end you will be able to",
+    "items": [
+     "Find out which of your cores are which",
+     "Measure the difference with one small program",
+     "Read a scaling curve without being fooled"
+    ]
+   },
+   "text": "By the end, you will be able to find out which of your own cores are which, measure the difference yourself with one small program, and read a scaling curve like that one without being fooled by it.",
+   "visual": "three outcomes"
+  },
+  {
+   "id": "b05",
+   "chapter": "1 · What is in the chip",
+   "scene": "chip",
+   "p": {},
+   "text": "This is an Intel Core i5-1235U. Intel's specification lists two performance cores and eight efficient cores, twelve threads in total. Each performance core presents two hardware threads to the operating system. Each efficient core presents one. Two times two, plus eight. Twelve.",
+   "visual": "diagram: two large cores split in two, eight small cores",
+   "say": "This is an Intel Core i5, twelve thirty-five U. Intel's specification lists two performance cores and eight efficient cores, twelve threads in total. Each performance core presents two hardware threads to the operating system. Each efficient core presents one. Two times two, plus eight. Twelve."
+  },
+  {
+   "id": "b06",
+   "chapter": "1 · What is in the chip",
+   "scene": "terminal",
+   "p": {
+    "label": "sysfs on this laptop",
+    "big": true,
+    "lines": [
+     "$ cat /sys/devices/cpu_core/cpus",
+     "0-3",
+     "$ cat /sys/devices/cpu_atom/cpus",
+     "4-11"
+    ],
+    "hl": "0-3|4-11"
+   },
+   "text": "Linux tells you which is which, if you ask. Two files list the processor numbers of each kind. On this machine, zero to three are the performance threads, and four to eleven are the efficient cores.",
+   "visual": "the two sysfs files and their contents"
+  },
+  {
+   "id": "b07",
+   "chapter": "1 · What is in the chip",
+   "scene": "terminal",
+   "p": {
+    "label": "sysfs on this laptop · paths shortened",
+    "big": true,
+    "lines": [
+     "$ cat cpu0/cpufreq/cpuinfo_max_freq",
+     "4400000",
+     "$ cat cpu4/cpufreq/cpuinfo_max_freq",
+     "3300000"
+    ],
+    "hl": "4400000|3300000",
+    "note": "kilohertz: 4.4 GHz and 3.3 GHz"
+   },
+   "text": "And the system reports a different top clock speed for each. Four point four gigahertz for the performance cores. Three point three for the efficient ones. A third faster, on paper.",
+   "visual": "maximum clock speed of CPU 0 and CPU 4"
+  },
+  {
+   "id": "b08",
+   "chapter": "2 · One simple job",
+   "scene": "codehl",
+   "p": {
+    "label": "work2.c · the integer job",
+    "lines": [
+     "uint64_t x = 88172645463325252ULL;",
+     "for (uint64_t i = 0; i < 600000000ULL; i++) {",
+     "    x ^= x << 13;",
+     "    x ^= x >> 7;",
+     "    x ^= x << 17;",
+     "    sum += x & 0xff;",
+     "}"
+    ],
+    "hl": [
+     2,
+     3,
+     4
+    ],
+    "at": 0.3,
+    "caption": "each step needs the result of the step before"
+   },
+   "text": "Here is the first test. A fixed amount of integer arithmetic on one thread: shifts and exclusive-ors, each step needing the result of the one before. No memory traffic, and nothing a clever core can do ahead of time.",
+   "visual": "the integer loop from work2.c"
+  },
+  {
+   "id": "b08a",
+   "chapter": "2 · One simple job",
+   "scene": "terminal",
+   "p": {
+    "label": "pinning a program to one processor",
+    "big": true,
+    "lines": [
+     "$ taskset -c 0 ./work2 int",
+     "0.8548 s on cpu 0",
+     "$ taskset -c 4 ./work2 int",
+     "1.1002 s on cpu 4"
+    ],
+    "hl": "0.8548 s|1.1002 s",
+    "note": "output reformatted; the program prints seconds, cpu and a checksum"
+   },
+   "text": "Pinning is one command. Taskset, a processor number, and then the program. The kernel keeps it on that processor and nowhere else. I did that for each of the twelve processors in turn, three runs each, and recorded the clock speed while each one ran.",
+   "visual": "taskset on CPU 0 and CPU 4 with the measured times",
+   "say": "Pinning is one command. Task set, a processor number, and then the program. The kernel keeps it on that processor and nowhere else. I did that for each of the twelve processors in turn, three runs each, and recorded the clock speed while each one ran."
+  },
+  {
+   "id": "b09",
+   "chapter": "2 · One simple job",
+   "scene": "corebars",
+   "p": {
+    "mode": "int",
+    "big": "29% longer",
+    "sub": "on an efficient core"
+   },
+   "text": "On a performance core: zero point eight five seconds. On an efficient core: one point one. Twenty-nine percent longer.",
+   "visual": "twelve bars, one per processor",
+   "sfx": [
+    [
+     0.72,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "id": "b10",
+   "chapter": "2 · One simple job",
+   "scene": "worktable",
+   "p": {
+    "rows": [
+     "int"
+    ],
+    "foot": "33% faster clock, 29% faster result: per tick, the small core keeps up"
+   },
+   "text": "Now compare that with the clocks. During these runs the performance cores sat at four point four gigahertz and the efficient cores at three point three. A clock that is thirty-three percent faster, for a result that is twenty-nine percent faster. Per tick of its clock, the small core did just as much of this work as the big one.",
+   "visual": "time ratio beside clock ratio"
+  },
+  {
+   "id": "b11",
+   "chapter": "3 · Change the job",
+   "scene": "worktable",
+   "p": {
+    "rows": [
+     "int",
+     "mem"
+    ],
+    "foot": "a job that mostly waits for memory: almost the same gap"
+   },
+   "text": "A second job. This one follows pointers through a quarter of a gigabyte of memory in random order, so almost every step has to wait for memory. The efficient core is twenty-eight percent slower. Almost the same gap again.",
+   "visual": "second row: the memory job"
+  },
+  {
+   "id": "b12",
+   "chapter": "3 · Change the job",
+   "scene": "codehl",
+   "p": {
+    "label": "work2.c · the vector job",
+    "lines": [
+     "static void axpy(float *restrict y, const float *restrict x,",
+     "                 float a, int n) {",
+     "    for (int i = 0; i < n; i++)",
+     "        y[i] = a * x[i] + y[i] * 0.5f;",
+     "}"
+    ],
+    "hl": [
+     3
+    ],
+    "at": 0.35,
+    "caption": "gcc report: “loop vectorized using 32 byte vectors” · 8 numbers per instruction"
+   },
+   "text": "A third job. Plain arithmetic on arrays of numbers: multiply, add, repeat. The compiler turns this loop into wide vector instructions that handle eight numbers at a time.",
+   "visual": "the vector loop and the compiler's report"
+  },
+  {
+   "id": "b13",
+   "chapter": "3 · Change the job",
+   "scene": "corebars",
+   "p": {
+    "mode": "vec",
+    "max": 2.7,
+    "big": "2.7× longer",
+    "sub": "on an efficient core"
+   },
+   "text": "On a performance core: zero point eight nine seconds. On an efficient core: two point four. Look at the shape: the four performance threads are short, and the eight efficient cores tower over them. Not twenty-nine percent slower. Two point seven times slower.",
+   "visual": "twelve bars for the vector job",
+   "sfx": [
+    [
+     0.72,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b14",
+   "chapter": "3 · Change the job",
+   "scene": "worktable",
+   "p": {
+    "rows": [
+     "int",
+     "mem",
+     "vec"
+    ],
+    "foot": "same two cores, same clocks: only the job changed"
+   },
+   "text": "Same two cores. Nearly the same clocks. The gap went from under a third to nearly three times, only because the job changed. On vector arithmetic the big core does about twice the work per tick. So the question, how much slower is an efficient core, has no single answer.",
+   "visual": "all three jobs side by side"
+  },
+  {
+   "id": "b14a",
+   "chapter": "3 · Change the job",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "Measured: times and clock speeds.",
+     "Not measured: what happens",
+     "inside each core."
+    ],
+    "accent": [
+     1,
+     2
+    ]
+   },
+   "text": "I should be careful about why. I measured times and clock speeds. I did not measure what happens inside each core, so I am not going to tell you which part of the design is responsible. That would be a guess.",
+   "visual": "what was and was not measured"
+  },
+  {
+   "id": "b15",
+   "chapter": "4 · What the scheduler does",
+   "scene": "placement",
+   "p": {},
+   "text": "Given a faster core and a slower one, where does Linux put a single job? I ran the integer job twenty times without pinning it, and checked which processor it was on, a hundred times a second. Ninety-three percent of the time, it was on a performance thread.",
+   "visual": "a dot hopping across twelve processors; the split of samples"
+  },
+  {
+   "id": "b16",
+   "chapter": "4 · What the scheduler does",
+   "scene": "quote",
+   "p": {
+    "lines": [
+     "…better performance can be achieved",
+     "by making the scheduler prefer to run tasks",
+     "on the CPUs with higher max turbo frequencies."
+    ],
+    "hl": [
+     1
+    ],
+    "src": "Linux kernel, arch/x86/kernel/itmt.c (GPL-2.0), header comment",
+    "foot": "firmware on this laptop: performance level 56 for big cores, 33 for small"
+   },
+   "text": "How does it know? The kernel source describes one mechanism: where some cores can reach a higher frequency than others, the scheduler is told to prefer the faster ones. And the firmware on this laptop advertises a performance level of fifty-six for the big cores and thirty-three for the small. I have not confirmed that this is the exact mechanism at work on this machine. It exists, and the behaviour matches.",
+   "visual": "the kernel's own comment and the two firmware values"
+  },
+  {
+   "id": "b17",
+   "chapter": "5 · Company has a cost",
+   "scene": "pairs",
+   "p": {
+    "rows": [
+     "alone_on_P",
+     "two_P_cores"
+    ],
+    "foot": "both cores busy: the clock fell from 4.4 to 4.0 GHz"
+   },
+   "text": "Now two jobs at once. Alone on a performance core, the integer job takes zero point eight six seconds. Put a second copy on a different performance core, and each takes zero point nine four. They share no work at all. But look at the clock. With both cores busy, it fell from four point four gigahertz to four point zero.",
+   "visual": "one copy alone against two copies on two cores, with clock speeds"
+  },
+  {
+   "id": "b18",
+   "chapter": "5 · Company has a cost",
+   "scene": "pairs",
+   "p": {
+    "rows": [
+     "alone_on_P",
+     "two_P_cores",
+     "same_P_core_two_threads"
+    ],
+    "foot": "sharing one core cost this job about 1% more than sharing the chip"
+   },
+   "text": "And the two hardware threads of a single core? Zero point nine five seconds each. For this job, sharing a core cost barely more than sharing the chip. That is a fact about this workload, not about hardware threads in general. I did not test a job that fills a whole core, and I would expect a very different number there.",
+   "visual": "third row: two threads of one core"
+  },
+  {
+   "id": "b18a",
+   "chapter": "5 · Company has a cost",
+   "scene": "pairs",
+   "p": {
+    "rows": [
+     "alone_on_P",
+     "two_P_cores",
+     "same_P_core_two_threads",
+     "two_E_cores"
+    ],
+    "at": 0.1,
+    "foot": "two efficient cores: 1.10 s each, the same as one alone, clock unchanged"
+   },
+   "text": "For completeness: two copies on two efficient cores take one point one seconds each. That is the same as one copy alone on an efficient core, and their clock did not move. The small cores did not slow each other down.",
+   "visual": "fourth row: two efficient cores"
+  },
+  {
+   "id": "b19",
+   "chapter": "6 · The curve",
+   "scene": "scaling",
+   "p": {
+    "modes": [
+     "int"
+    ],
+    "note": "with 12 copies: performance cores at 2.6 GHz, efficient cores at 2.4 GHz"
+   },
+   "text": "Now the opening graph makes sense. Two copies give almost double. From there, each extra copy lands on a shared thread or an efficient core, and the clock keeps falling. With twelve copies running, the performance cores were at two point six gigahertz, not four point four. Twelve copies, six point three times the work.",
+   "visual": "integer curve again, with the clock speeds at 12 copies"
+  },
+  {
+   "id": "b20",
+   "chapter": "6 · The curve",
+   "scene": "scaling",
+   "p": {
+    "modes": [
+     "int",
+     "mem",
+     "vec"
+    ]
+   },
+   "text": "The dotted line is what twelve equal threads would give. The memory job scales worse: four point three times. The vector job, worse again. Across three repeated runs, twelve copies delivered about three point two times the work of one. And in every one of those runs, ten copies did more work than twelve.",
+   "visual": "all three curves",
+   "sfx": [
+    [
+     0.5,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "id": "b21",
+   "chapter": "6 · The curve",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "Warm laptop: 12 copies = 2.4×",
+     "After a minute's rest: 3.2×"
+    ],
+    "accent": [
+     0
+    ],
+    "sub": "first run: clock at 1.6 GHz · temperature not recorded on that run"
+   },
+   "text": "One thing I did not expect. The first time I ran the vector test, straight after the others, twelve copies managed only two point four times the work of one, with the clock down at one point six gigahertz. After a minute's rest, the same test gave three point two. On a thin laptop, the answer depends on how warm it already is.",
+   "visual": "the first vector run against the rested runs"
+  },
+  {
+   "id": "b21a",
+   "chapter": "6 · The curve",
+   "scene": "compare",
+   "p": {
+    "left": {
+     "head": "Tempting",
+     "items": [
+      "Size parallel jobs by thread count",
+      "Trust one benchmark for every job",
+      "Test on a laptop that is already warm"
+     ]
+    },
+    "right": {
+     "head": "Better",
+     "items": [
+      "Run your real job at 1, 2, 4, 8, 12",
+      "Pin one copy to each kind of core",
+      "Let the machine rest between runs"
+     ]
+    },
+    "foot": "The label counts threads. Only a measurement counts work."
+   },
+   "text": "So what do you do with this? If you choose how many parallel jobs to run, for a build, a test suite, a batch of anything, do not use the thread count. Run your real job with one, two, four, eight and twelve copies, and look where the curve bends. For the vector job here, the best setting was ten, not twelve. And let the machine cool between runs, or the last test pays for the first.",
+   "visual": "what to do instead, side by side"
+  },
+  {
+   "id": "b22",
+   "chapter": "7 · What this does not show",
+   "scene": "bullets",
+   "p": {
+    "head": "Limits",
+    "numbered": true,
+    "items": [
+     "One laptop chip, mains power, one kernel",
+     "Three workloads; yours is a fourth",
+     "Times and clocks measured, not causes"
+    ],
+    "note": "memory-job scaling is from a single run"
+   },
+   "text": "Three limits. This is one laptop chip, on mains power, on one kernel. Three workloads are three workloads, and yours is a fourth. And I measured times and clock speeds, not the cause inside the core. The method is the point. Pin it, time it, and believe your own numbers over the label.",
+   "visual": "three limits"
+  },
+  {
+   "id": "b23",
+   "chapter": "What to remember",
+   "scene": "bullets",
+   "p": {
+    "head": "Three things",
+    "numbered": true,
+    "items": [
+     "Threads are not equal units",
+     "The scheduler sends a lone job to the fast cores",
+     "How much slower a small core is depends on the job"
+    ]
+   },
+   "text": "Three things. One: threads are not equal units. On this chip, twelve of them did the work of six, or four, or three, depending on the job. Two: the scheduler knows the difference, and sends a lone job to the fast cores. Three: how much slower a small core is depends on the job. Twenty-nine percent for one. Two point seven times for another.",
+   "visual": "three numbered points"
+  },
+  {
+   "id": "b24",
+   "chapter": "What to remember",
+   "scene": "terminal",
+   "p": {
+    "label": "output shortened",
+    "big": true,
+    "lines": [
+     "$ python3 cores2.py",
+     "int  P 0.855 s   E 1.100 s",
+     "mem  P 1.038 s   E 1.326 s",
+     "vec  P 0.894 s   E 2.406 s"
+    ],
+    "hl": "2.406 s"
+   },
+   "text": "The program and the script that produced every number take about five minutes to run, and need nothing but a C compiler and Python. If your laptop has two kinds of core, I would like to know what it says.",
+   "visual": "the command and its summary lines"
+  },
+  {
+   "id": "b25",
+   "chapter": "",
+   "scene": "endcard",
+   "p": {
+    "next_label": "Next on Under Test",
+    "next": [
+     "One regular expression,",
+     "one very large outage"
+    ]
+   },
+   "text": "Thanks for watching. This is Under Test: real systems, measured. Next time: a single regular expression that caused a very large outage, reproduced on this laptop.",
+   "visual": "end card with space for YouTube end-screen elements"
+  }
+ ]
+}

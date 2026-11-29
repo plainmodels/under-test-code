@@ -1,0 +1,14 @@
+[
+ {"id": "short1_12threads", "title": "12 threads, but only 3 times the work",
+  "head": ["The box says 12 threads.", "I measured 12 copies."], "beats": ["b01", "b02"], "sx": 190, "sw": 1640,
+  "tag": "Full video: your laptop has two kinds of core",
+  "thumb": {"big": ["12 THREADS", "3× WORK"], "small": "the label counts things that are not equal", "beat": "b02", "at": 0.95}},
+ {"id": "short2_vector_gap", "title": "Same two cores: 29% slower, or 2.7 times slower?",
+  "head": ["How much slower", "is an efficiency core?"], "beats": ["b13", "b14"], "sx": 110, "sw": 1700,
+  "tag": "Full video: P-cores and E-cores, measured on Linux",
+  "thumb": {"big": ["29%", "OR 2.7×?"], "small": "it depends on the job", "beat": "b14", "at": 0.95}},
+ {"id": "short3_clock_drop", "title": "Run a second program and your first one slows down",
+  "head": ["Two programs.", "Two separate cores.", "Both got slower."], "beats": ["b17"], "sx": 130, "sw": 1560,
+  "tag": "Full video: what Linux does with a hybrid CPU",
+  "thumb": {"big": ["4.4 GHz", "4.0 GHz"], "small": "company has a cost", "beat": "b17", "at": 0.95}}
+]

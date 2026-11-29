@@ -1,0 +1,26 @@
+id,beat,claim,evidence,source,status
+1,"b01,b19",12 copies of the integer job did 6.3 times the work of one,experiments/ep03-hybrid-cores/results2.json scaling.int: 7.239 / 1.147 = 6.31 (one run; throughput = sum of 1/time of each copy),experiments/ep03-hybrid-cores/results2.json,OBSERVED
+2,"b02,b20",12 copies of the vector job did about 3.2 times the work of one; 10 copies beat 12 in all three runs,"vec_scaling_repeat.json: means 3.516 / 1.106 = 3.18; per run 10 vs 12 copies: 3.90>3.38, 4.02>3.49, 3.89>3.68",experiments/ep03-hybrid-cores/vec_scaling_repeat.json,OBSERVED
+3,b05,"i5-1235U: 2 performance cores, 8 efficient cores, 12 threads",Intel product specification page,intel.com sku 226261 (read 2026-11-14),VERIFIED
+4,b06,"CPUs 0-3 are performance threads, 4-11 efficient cores",/sys/devices/cpu_core/cpus = 0-3; cpu_atom/cpus = 4-11,sysfs on this machine (2026-11-15),OBSERVED
+5,b07,Maximum clock 4.4 GHz and 3.3 GHz,cpuinfo_max_freq 4400000 and 3300000 kHz,experiments/ep03-hybrid-cores/results2.json env.max_mhz,OBSERVED
+6,b08a,"Pinned runs: 3 per CPU, clock sampled during each","cores2.py: taskset per CPU, scaling_cur_freq sampled every 20 ms",experiments/ep03-hybrid-cores/cores2.py,OBSERVED
+7,b09-b10,"Integer job: 0.855 s on P, 1.100 s on E, 29% longer; clocks 4.4 and 3.3 GHz (33% apart); per tick the E-core keeps up","experiments/ep03-hybrid-cores/results2.json summary.int: E_over_P_time 1.29, P_over_E_clock 1.33, work_per_tick 0.96",experiments/ep03-hybrid-cores/results2.json,OBSERVED
+8,b11,Memory job: E-core 28% slower,experiments/ep03-hybrid-cores/results2.json summary.mem: 1.038 s and 1.326 s,experiments/ep03-hybrid-cores/results2.json,OBSERVED
+9,b11,The memory job 'almost every step waits for memory',"By design: random walk through a 256 MB table, far larger than the caches. Cache-miss rate not measured",work2.c,"DESIGN INTENT, not measured"
+10,b12,"The compiler vectorised the loop, 8 numbers per instruction",gcc -fopt-info-vec: 'loop vectorized using 32 byte vectors'; 32 bytes / 4-byte float = 8,gcc output on this machine (2026-11-15),OBSERVED
+11,b13-b14,"Vector job: 0.894 s on P, 2.406 s on E, 2.7 times; P does about twice the work per tick","experiments/ep03-hybrid-cores/results2.json summary.vec: E_over_P_time 2.69, work_per_tick 2.06; clocks 4.3 and 3.3 GHz",experiments/ep03-hybrid-cores/results2.json,OBSERVED
+12,b14a,Cause inside the cores not measured,Stated in narration,-,LIMIT STATED
+13,b15,An unpinned integer job was on a performance thread in 93% of samples,"experiments/ep03-hybrid-cores/results2.json unpinned: 1,634 of 1,763 samples over 20 runs",experiments/ep03-hybrid-cores/results2.json,OBSERVED
+14,b16,Kernel comment: scheduler prefers CPUs with higher max turbo frequencies,"arch/x86/kernel/itmt.c header comment, quoted on screen",raw.githubusercontent.com/torvalds/linux/master/arch/x86/kernel/itmt.c (read 2026-11-15),VERIFIED
+15,b16,"Firmware performance level 56 for P-cores, 33 for E-cores",acpi_cppc/highest_perf for cpu0 and cpu4,experiments/ep03-hybrid-cores/results2.json env.highest_perf,OBSERVED
+16,b16,Whether ITMT is the mechanism acting on this machine,Not established; said in narration. /proc/sys/kernel/sched_itmt_enabled is absent on this kernel,-,UNKNOWN and said so
+17,b17,Alone on a P-core 0.86 s at 4.4 GHz; two copies on two P-cores 0.94 s each at 4.0 GHz,experiments/ep03-hybrid-cores/results2.json pairs (medians of 3): 0.856 s / 4400 MHz; 0.940 s / 4000 MHz,experiments/ep03-hybrid-cores/results2.json,OBSERVED
+18,b18,Two threads of one P-core: 0.95 s each; about 1% more than two separate cores,experiments/ep03-hybrid-cores/results2.json pairs: 0.952 s vs 0.940 s,experiments/ep03-hybrid-cores/results2.json,OBSERVED
+19,b18,'I would expect a very different number' for a job that fills a core,"Expectation, labelled as such; not tested",-,JUDGEMENT
+20,b18a,"Two copies on two E-cores: 1.10 s each, same as alone, clock unchanged",experiments/ep03-hybrid-cores/results2.json pairs.two_E_cores 1.101 s / 3299 MHz; summary.int E_s 1.100,experiments/ep03-hybrid-cores/results2.json,OBSERVED
+21,b19,"With 12 integer copies the P-cores ran at 2.6 GHz, E-cores 2.4 GHz","experiments/ep03-hybrid-cores/results2.json scaling.int.12: p_mhz 2600, e_mhz 2400",experiments/ep03-hybrid-cores/results2.json,OBSERVED
+22,b20,Memory job: 12 copies = 4.3 times,experiments/ep03-hybrid-cores/results2.json scaling.mem: 3.946 / 0.909 = 4.34 (single run; noted on screen in b22),experiments/ep03-hybrid-cores/results2.json,"OBSERVED, single run"
+23,b21,"First vector run (machine warm): 12 copies = 2.4 times, clock 1.6 GHz; rested: 3.2 times","experiments/ep03-hybrid-cores/results2.json scaling.vec: 2.524 / 1.062 = 2.38, p_mhz 1600. Temperature was not recorded on that run; the rested runs started at 45-50 C",experiments/ep03-hybrid-cores/results2.json; vec_scaling_repeat.json,OBSERVED; 'warm' inferred from run order
+24,b21a,Best setting for the vector job was 10 copies,"vec_scaling_repeat.json: highest mean throughput at 10 (3.94 jobs/s); tested 1,2,4,6,8,10,12 only",vec_scaling_repeat.json,OBSERVED
+25,b24,The scripts take about five minutes and need only a C compiler and Python,cores2.py uses the standard library and gcc; run time about 4 minutes here plus the repeat test,cores2.py,OBSERVED (approximate)
