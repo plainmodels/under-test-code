@@ -1,0 +1,14 @@
+[
+ {"id": "short1_three_minutes", "title": "1,600 digits, one regex, three minutes to say no",
+  "head": ["1,600 digits.", "One regular expression.", "Three minutes."], "beats": ["b01", "b02"], "sx": 150, "sw": 1640,
+  "tag": "Full video: the regex that took Cloudflare offline, reproduced",
+  "thumb": {"big": ["3 MINUTES", "TO SAY NO"], "small": "one regex, 1,600 digits", "beat": "b01", "at": 0.95}},
+ {"id": "short2_backtracking", "title": "Watch a regex engine search for something that is not there",
+  "head": ["No equals sign anywhere.", "The engine keeps looking."], "beats": ["b08", "b09"], "sx": 330, "sw": 1260,
+  "tag": "Full video: why this cost a company 27 minutes",
+  "thumb": {"big": ["56 TRIES", "5 LETTERS"], "small": "how backtracking really works", "beat": "b09", "at": 0.5}},
+ {"id": "short3_cube_vs_line", "title": "Double the input: 8 times the work, or 2 times?",
+  "head": ["Same pattern. Same input.", "Two engines."], "beats": ["b10", "b16"], "sx": 170, "sw": 1580,
+  "tag": "Full video: two regex engines built from scratch",
+  "thumb": {"big": ["22 MILLION", "VS 3,213"], "small": "steps for the same 320 characters", "beat": "b16", "at": 0.95}}
+]

@@ -1,0 +1,102 @@
+{
+ "digits_only": {
+  "runs": [
+   {
+    "n": 100,
+    "seconds": 0.0042,
+    "matched": false
+   },
+   {
+    "n": 200,
+    "seconds": 0.0605,
+    "matched": false
+   },
+   {
+    "n": 400,
+    "seconds": 0.8665,
+    "matched": false
+   },
+   {
+    "n": 800,
+    "seconds": 11.7996,
+    "matched": false
+   },
+   {
+    "n": 1600,
+    "seconds": 186.1584,
+    "matched": false
+   }
+  ],
+  "growth_exponent": 3.85
+ },
+ "digit_then_x_repeated": {
+  "runs": [
+   {
+    "n": 100,
+    "seconds": 0.0001,
+    "matched": false
+   },
+   {
+    "n": 200,
+    "seconds": 0.0006,
+    "matched": false
+   },
+   {
+    "n": 400,
+    "seconds": 0.0041,
+    "matched": false
+   },
+   {
+    "n": 800,
+    "seconds": 0.0288,
+    "matched": false
+   },
+   {
+    "n": 1600,
+    "seconds": 0.2205,
+    "matched": false
+   },
+   {
+    "n": 3200,
+    "seconds": 1.7333,
+    "matched": false
+   }
+  ],
+  "growth_exponent": 2.91
+ },
+ "one_digit_then_x": {
+  "runs": [
+   {
+    "n": 100,
+    "seconds": 0.0,
+    "matched": false
+   },
+   {
+    "n": 200,
+    "seconds": 0.0,
+    "matched": false
+   },
+   {
+    "n": 400,
+    "seconds": 0.0001,
+    "matched": false
+   },
+   {
+    "n": 800,
+    "seconds": 0.0002,
+    "matched": false
+   },
+   {
+    "n": 1600,
+    "seconds": 0.0009,
+    "matched": false
+   },
+   {
+    "n": 3200,
+    "seconds": 0.0032,
+    "matched": false
+   }
+  ],
+  "growth_exponent": null
+ }
+}

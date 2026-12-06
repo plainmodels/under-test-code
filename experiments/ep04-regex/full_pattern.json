@@ -1,0 +1,31 @@
+{
+ "pattern": "(?:(?:\\\"|'|\\]|\\}|\\\\|\\d|(?:nan|infinity|true|false|null|undefined|symbol|math)|\\`|\\-|\\+)+[)]*;?((?:\\s|-|~|!|{}|\\|\\||\\+)*.*(?:.*=.*)))",
+ "runs": [
+  {
+   "n": 250,
+   "seconds": 0.0,
+   "matched": false
+  },
+  {
+   "n": 500,
+   "seconds": 0.0001,
+   "matched": false
+  },
+  {
+   "n": 1000,
+   "seconds": 0.0004,
+   "matched": false
+  },
+  {
+   "n": 2000,
+   "seconds": 0.0013,
+   "matched": false
+  },
+  {
+   "n": 4000,
+   "seconds": 0.0049,
+   "matched": false
+  }
+ ],
+ "growth_exponent": 1.85
+}
