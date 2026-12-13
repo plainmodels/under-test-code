@@ -1,0 +1,14 @@
+[
+ {"id": "short1_7_vs_48", "title": "7 tokens in English, 48 in Hindi: the same sentence",
+  "head": ["Same sentence.", "7 tokens or 48?"], "beats": ["b01", "b13"], "sx": 120, "sw": 1700,
+  "tag": "Full video: why the same sentence costs more in Hindi",
+  "thumb": {"big": ["7 TOKENS", "OR 48?"], "small": "same sentence, two languages", "beat": "b01", "at": 0.95}},
+ {"id": "short2_trained_on", "title": "I trained a tokeniser on English only. Then I gave it Hindi.",
+  "head": ["A tokeniser trained", "only on English", "meets Hindi."], "beats": ["b09", "b11"], "sx": 120, "sw": 1700,
+  "tag": "Full video: a tokeniser built from scratch",
+  "thumb": {"big": ["8.5×", "THEN 1.05×"], "small": "only the training text changed", "beat": "b11", "at": 0.95}},
+ {"id": "short3_15_languages", "title": "The token tax in 15 languages, 2019 vs 2024",
+  "head": ["How many tokens does", "your language cost?"], "beats": ["b15", "b16"], "sx": 120, "sw": 1700,
+  "tag": "Full video: tokenisers measured in 15 languages",
+  "thumb": {"big": ["TAMIL", "15× TOKENS"], "small": "on the 2019 tokeniser", "beat": "b15", "at": 0.95}}
+]

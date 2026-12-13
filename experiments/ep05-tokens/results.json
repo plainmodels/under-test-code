@@ -1,0 +1,568 @@
+{
+ "tiktoken_version": "0.14.0",
+ "sentences": 997,
+ "langs": {
+  "eng_Latn": {
+   "name": "English",
+   "chars": 126190,
+   "bytes": 126286,
+   "words": 20954,
+   "gpt2": 26737,
+   "cl100k_base": 25809,
+   "o200k_base": 25543,
+   "bytes_per_char": 1.0,
+   "gpt2_vs_english": 1.0,
+   "cl100k_base_vs_english": 1.0,
+   "o200k_base_vs_english": 1.0
+  },
+  "fra_Latn": {
+   "name": "French",
+   "chars": 149787,
+   "bytes": 155573,
+   "words": 24146,
+   "gpt2": 52027,
+   "cl100k_base": 40882,
+   "o200k_base": 34389,
+   "bytes_per_char": 1.04,
+   "gpt2_vs_english": 1.95,
+   "cl100k_base_vs_english": 1.58,
+   "o200k_base_vs_english": 1.35
+  },
+  "spa_Latn": {
+   "name": "Spanish",
+   "chars": 150229,
+   "bytes": 153120,
+   "words": 24819,
+   "gpt2": 52116,
+   "cl100k_base": 39968,
+   "o200k_base": 33584,
+   "bytes_per_char": 1.02,
+   "gpt2_vs_english": 1.95,
+   "cl100k_base_vs_english": 1.55,
+   "o200k_base_vs_english": 1.31
+  },
+  "deu_Latn": {
+   "name": "German",
+   "chars": 147554,
+   "bytes": 149932,
+   "words": 20903,
+   "gpt2": 56055,
+   "cl100k_base": 40644,
+   "o200k_base": 33280,
+   "bytes_per_char": 1.02,
+   "gpt2_vs_english": 2.1,
+   "cl100k_base_vs_english": 1.57,
+   "o200k_base_vs_english": 1.3
+  },
+  "rus_Cyrl": {
+   "name": "Russian",
+   "chars": 139098,
+   "bytes": 253294,
+   "words": 19161,
+   "gpt2": 149243,
+   "cl100k_base": 64429,
+   "o200k_base": 36596,
+   "bytes_per_char": 1.82,
+   "gpt2_vs_english": 5.58,
+   "cl100k_base_vs_english": 2.5,
+   "o200k_base_vs_english": 1.43
+  },
+  "arb_Arab": {
+   "name": "Arabic",
+   "chars": 111589,
+   "bytes": 201591,
+   "words": 18759,
+   "gpt2": 113454,
+   "cl100k_base": 78247,
+   "o200k_base": 35325,
+   "bytes_per_char": 1.81,
+   "gpt2_vs_english": 4.24,
+   "cl100k_base_vs_english": 3.03,
+   "o200k_base_vs_english": 1.38
+  },
+  "urd_Arab": {
+   "name": "Urdu",
+   "chars": 125626,
+   "bytes": 222814,
+   "words": 26644,
+   "gpt2": 162287,
+   "cl100k_base": 114126,
+   "o200k_base": 42542,
+   "bytes_per_char": 1.77,
+   "gpt2_vs_english": 6.07,
+   "cl100k_base_vs_english": 4.42,
+   "o200k_base_vs_english": 1.67
+  },
+  "hin_Deva": {
+   "name": "Hindi",
+   "chars": 126379,
+   "bytes": 323266,
+   "words": 24607,
+   "gpt2": 192598,
+   "cl100k_base": 124021,
+   "o200k_base": 40290,
+   "bytes_per_char": 2.56,
+   "gpt2_vs_english": 7.2,
+   "cl100k_base_vs_english": 4.81,
+   "o200k_base_vs_english": 1.58
+  },
+  "mar_Deva": {
+   "name": "Marathi",
+   "chars": 126914,
+   "bytes": 336893,
+   "words": 18065,
+   "gpt2": 201799,
+   "cl100k_base": 130110,
+   "o200k_base": 46569,
+   "bytes_per_char": 2.65,
+   "gpt2_vs_english": 7.55,
+   "cl100k_base_vs_english": 5.04,
+   "o200k_base_vs_english": 1.82
+  },
+  "ben_Beng": {
+   "name": "Bengali",
+   "chars": 124271,
+   "bytes": 330568,
+   "words": 18756,
+   "gpt2": 248271,
+   "cl100k_base": 151474,
+   "o200k_base": 43692,
+   "bytes_per_char": 2.66,
+   "gpt2_vs_english": 9.29,
+   "cl100k_base_vs_english": 5.87,
+   "o200k_base_vs_english": 1.71
+  },
+  "tam_Taml": {
+   "name": "Tamil",
+   "chars": 147124,
+   "bytes": 399797,
+   "words": 16134,
+   "gpt2": 398165,
+   "cl100k_base": 196421,
+   "o200k_base": 50458,
+   "bytes_per_char": 2.72,
+   "gpt2_vs_english": 14.89,
+   "cl100k_base_vs_english": 7.61,
+   "o200k_base_vs_english": 1.98
+  },
+  "tel_Telu": {
+   "name": "Telugu",
+   "chars": 128197,
+   "bytes": 339837,
+   "words": 16388,
+   "gpt2": 336673,
+   "cl100k_base": 215471,
+   "o200k_base": 49744,
+   "bytes_per_char": 2.65,
+   "gpt2_vs_english": 12.59,
+   "cl100k_base_vs_english": 8.35,
+   "o200k_base_vs_english": 1.95
+  },
+  "zho_Hans": {
+   "name": "Chinese",
+   "chars": 43180,
+   "bytes": 118255,
+   "words": 2041,
+   "gpt2": 83406,
+   "cl100k_base": 48832,
+   "o200k_base": 32364,
+   "bytes_per_char": 2.74,
+   "gpt2_vs_english": 3.12,
+   "cl100k_base_vs_english": 1.89,
+   "o200k_base_vs_english": 1.27
+  },
+  "jpn_Jpan": {
+   "name": "Japanese",
+   "chars": 55654,
+   "bytes": 161044,
+   "words": 1063,
+   "gpt2": 77272,
+   "cl100k_base": 58478,
+   "o200k_base": 42425,
+   "bytes_per_char": 2.89,
+   "gpt2_vs_english": 2.89,
+   "cl100k_base_vs_english": 2.27,
+   "o200k_base_vs_english": 1.66
+  },
+  "kor_Hang": {
+   "name": "Korean",
+   "chars": 64007,
+   "bytes": 151914,
+   "words": 14764,
+   "gpt2": 130943,
+   "cl100k_base": 61173,
+   "o200k_base": 37598,
+   "bytes_per_char": 2.37,
+   "gpt2_vs_english": 4.9,
+   "cl100k_base_vs_english": 2.37,
+   "o200k_base_vs_english": 1.47
+  }
+ },
+ "example": {
+  "en": "The pilot was identified as Squadron Leader Dilokrit Pattavee.",
+  "hi": "पायलट की पहचान स्क्वाड्रन लीडर दिलोकृत पटावी के रूप में की गई.",
+  "tokens": {
+   "gpt2": {
+    "en": [
+     "The",
+     " pilot",
+     " was",
+     " identified",
+     " as",
+     " Squadron",
+     " Leader",
+     " Dil",
+     "ok",
+     "rit",
+     " Patt",
+     "ave",
+     "e",
+     "."
+    ],
+    "hi": [
+     "�",
+     "�",
+     "ा",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     " �",
+     "�",
+     "�",
+     "�",
+     " �",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "ा",
+     "�",
+     "�",
+     " �",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "ा",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     " �",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     " �",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     " �",
+     "�",
+     "�",
+     "�",
+     "ा",
+     "�",
+     "�",
+     "�",
+     "�",
+     " �",
+     "�",
+     "�",
+     "�",
+     " �",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     " �",
+     "�",
+     "�",
+     "�",
+     "�",
+     "�",
+     " �",
+     "�",
+     "�",
+     "�",
+     " �",
+     "�",
+     "�",
+     "�",
+     "."
+    ]
+   },
+   "cl100k_base": {
+    "en": [
+     "The",
+     " pilot",
+     " was",
+     " identified",
+     " as",
+     " Squadron",
+     " Leader",
+     " Dil",
+     "ok",
+     "rit",
+     " Patt",
+     "ave",
+     "e",
+     "."
+    ],
+    "hi": [
+     "प",
+     "ा�",
+     "�",
+     "ल",
+     "�",
+     "�",
+     " क",
+     "ी",
+     " प",
+     "ह",
+     "�",
+     "�",
+     "ा�",
+     "�",
+     " स",
+     "्�",
+     "�",
+     "्�",
+     "�",
+     "ा�",
+     "�",
+     "्र",
+     "न",
+     " �",
+     "�",
+     "ी",
+     "�",
+     "�",
+     "र",
+     " �",
+     "�",
+     "ि�",
+     "�",
+     "ो",
+     "क",
+     "�",
+     "�",
+     "त",
+     " प",
+     "�",
+     "�",
+     "ा�",
+     "�",
+     "ी",
+     " क",
+     "े",
+     " �",
+     "�",
+     "�",
+     "�",
+     "प",
+     " म",
+     "े�",
+     "�",
+     " क",
+     "ी",
+     " �",
+     "�",
+     "�",
+     "�",
+     "."
+    ]
+   },
+   "o200k_base": {
+    "en": [
+     "The",
+     " pilot",
+     " was",
+     " identified",
+     " as",
+     " Squadron",
+     " Leader",
+     " Dil",
+     "ok",
+     "rit",
+     " Patt",
+     "ave",
+     "e",
+     "."
+    ],
+    "hi": [
+     "प",
+     "ायल",
+     "ट",
+     " की",
+     " पहचान",
+     " स्क",
+     "्व",
+     "ाड",
+     "्र",
+     "न",
+     " ल",
+     "ीड",
+     "र",
+     " दिल",
+     "ोक",
+     "ृत",
+     " पट",
+     "ावी",
+     " के",
+     " रूप",
+     " में",
+     " की",
+     " गई",
+     "."
+    ]
+   }
+  }
+ },
+ "own_bpe": {
+  "merges": 2000,
+  "test_bytes": {
+   "en": 25707,
+   "hi": 67026
+  },
+  "test_chars": {
+   "en": 25699,
+   "hi": 26122
+  },
+  "english_only": {
+   "en_tokens": 7917,
+   "hi_tokens": 66913,
+   "first_merges": [
+    [
+     " ",
+     "t"
+    ],
+    [
+     "h",
+     "e"
+    ],
+    [
+     " ",
+     "a"
+    ],
+    [
+     "i",
+     "n"
+    ],
+    [
+     " t",
+     "he"
+    ],
+    [
+     "r",
+     "e"
+    ],
+    [
+     " ",
+     "o"
+    ],
+    [
+     "e",
+     "r"
+    ],
+    [
+     " ",
+     "s"
+    ],
+    [
+     " ",
+     "w"
+    ],
+    [
+     "o",
+     "n"
+    ],
+    [
+     "a",
+     "n"
+    ]
+   ]
+  },
+  "english_and_hindi": {
+   "en_tokens": 9134,
+   "hi_tokens": 9629,
+   "first_merges": [
+    [
+     "�",
+     "�"
+    ],
+    [
+     " ",
+     "�"
+    ],
+    [
+     "�",
+     "�"
+    ],
+    [
+     "�",
+     "�"
+    ],
+    [
+     "�",
+     "�"
+    ],
+    [
+     "�",
+     "�"
+    ],
+    [
+     "�",
+     "�"
+    ],
+    [
+     " �",
+     "�"
+    ],
+    [
+     "�",
+     "�"
+    ],
+    [
+     "ा",
+     "�"
+    ],
+    [
+     "्",
+     "�"
+    ],
+    [
+     "ि",
+     "�"
+    ]
+   ]
+  }
+ }
+}

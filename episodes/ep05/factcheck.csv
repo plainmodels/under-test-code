@@ -1,0 +1,21 @@
+id,beat,claim,evidence,source,status
+1,"b01,b13,b14","Example sentence: 7 tokens in English under all three tokenisers; Hindi 48 (gpt2), 36 (cl100k_base), 10 (o200k_base)","make_data.py output; sentence 212 of the FLORES-200 dev set, English and Hindi",experiments/ep05-tokens/make_data.py,OBSERVED
+2,"b02,b12","Hindi needs 7.2x (gpt2), 4.8x (cl100k_base), 1.6x (o200k_base) the tokens of the English, on 997 sentences","experiments/ep05-tokens/results.json: hin_Deva 192,598 / 124,021 / 40,290 tokens against English 26,737 / 25,809 / 25,543; ratios 7.20, 4.81, 1.58",experiments/ep05-tokens/results.json,OBSERVED
+3,b02,"The tokeniser was released with GPT-2 in 2019; cl100k_base is used by GPT-4, o200k_base by GPT-4o","tiktoken.encoding_name_for_model: gpt2->gpt2, gpt-4->cl100k_base, gpt-4o->o200k_base. The years 2019/2023/2024 are the model release years, from memory",tiktoken 0.14.0 (2026-11-15),OBSERVED (mapping); years NOT RE-READ
+4,b02,You pay by the token and the context limit is counted in tokens,General knowledge of how language-model APIs are priced and limited; no specific price quoted,-,NOT RE-READ; no figures claimed
+5,b05,"UTF-8: English letters 1 byte, Devanagari letters and signs 3 bytes; 2.56 bytes per character in the Hindi text, 1.00 in English",Bytes of 'No' and of the Hindi word shown on screen computed by Python; experiments/ep05-tokens/results.json bytes_per_char,experiments/ep05-tokens/results.json,OBSERVED
+6,b06-b07,BPE by hand on the demo phrase: 32 tokens to 18 after five merges; ' the' becomes one token,"bpe.train on the phrase, traced in make_data.py",experiments/ep05-tokens/bpe.py,OBSERVED
+7,b06,The method is called byte-pair encoding,"Sennrich, Haddow, Birch (2016), arXiv 1508.07909. Known reference, not re-read today",-,NOT RE-READ
+8,b08,"Own BPE: under 60 lines; 2,000 merges on 800 English sentences; first merges ' '+'t', 'h'+'e', ' '+'a', 'i'+'n', ' t'+'he'",bpe.py is 56 lines; experiments/ep05-tokens/results.json own_bpe.english_only.first_merges,experiments/ep05-tokens/results.json,OBSERVED
+9,b09,"English-only tokeniser on held-out text: English 25,707 bytes -> 7,917 tokens; Hindi 67,026 bytes -> 66,913 tokens",experiments/ep05-tokens/results.json own_bpe,experiments/ep05-tokens/results.json,OBSERVED
+10,b10,8.5 times the tokens for the same meaning,"66,913 / 7,917 = 8.45; the test sets are the same 197 sentences in translation",experiments/ep05-tokens/results.json,OBSERVED
+11,b11,"Trained on English + Hindi: Hindi 9,629 tokens, English 9,134; within about 5%","9,629 / 9,134 = 1.054",experiments/ep05-tokens/results.json,OBSERVED
+12,b11a,"Vocabulary sizes 50,257 / 100,277 / 200,019","tiktoken n_vocab for gpt2, cl100k_base, o200k_base",tiktoken 0.14.0,OBSERVED
+13,b13,96% of the 2019 tokeniser's Hindi tokens for this sentence are fragments of characters,"make_data.py: share of tokens whose bytes are not valid UTF-8 alone: 0.96 (gpt2), 0.61 (cl100k_base), 0.0 (o200k_base)",experiments/ep05-tokens/make_data.py,OBSERVED
+14,b14,'it has clearly seen a great deal of Hindi',Inference from the vocabulary containing whole Hindi words; training data not public; narration says so,-,"INFERENCE, labelled"
+15,b15,"2019 tokeniser: French and Spanish about 2x, Russian 5.6x, Hindi 7.2x, Bengali 9.3x, Telugu 12.6x, Tamil 14.9x",experiments/ep05-tokens/results.json gpt2_vs_english,experiments/ep05-tokens/results.json,OBSERVED
+16,b16,"2024 tokeniser: French 1.35, German 1.30, Chinese 1.27 (lowest), Hindi 1.58, Tamil 1.98, Telugu 1.95",experiments/ep05-tokens/results.json o200k_base_vs_english,experiments/ep05-tokens/results.json,OBSERVED
+17,b17,"Limits: translations, one set of 997 sentences, token counts only",Stated in narration,-,LIMIT STATED
+18,b18,"Characters per token on o200k_base: English 4.9, Hindi 3.1; Hindi 124,021 tokens (2023 tokeniser) against 40,290 (2024)",make_data.py chars_per_token; experiments/ep05-tokens/results.json,experiments/ep05-tokens/results.json,OBSERVED
+19,b19,The count runs offline with no API key,"tiktoken downloads the vocabulary file once, then runs locally",tiktoken 0.14.0,OBSERVED
+20,b21,FLORES-200 is a freely licensed set of professional translations,Repository README, section Licenses: 'FLORES-200: CC-BY-SA 4.0' (read 2026-11-15)",github.com/facebookresearch/flores,VERIFIED

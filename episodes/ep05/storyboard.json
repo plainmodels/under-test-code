@@ -1,0 +1,390 @@
+{
+ "episode": "ep05",
+ "title": "Why the same sentence costs more in Hindi than in English",
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.93,
+ "gap": 0.6,
+ "tail": 11,
+ "beats": [
+  {
+   "id": "b01",
+   "chapter": "",
+   "scene": "tokchips",
+   "p": {
+    "enc": "gpt2"
+   },
+   "text": "Here is one short sentence. No one was inside the apartment. A language model does not read letters or words. It reads tokens, and this sentence is seven of them. Here is the same sentence in Hindi. Same meaning. Forty-eight tokens.",
+   "visual": "the example sentence in English and Hindi, split into tokens by the 2019 tokeniser",
+   "sfx": [
+    [
+     0.8,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "chapter": "",
+   "scene": "gens",
+   "p": {
+    "upto": 1
+   },
+   "text": "You pay for a language model by the token, and it can only hold so many tokens at once. On this tokeniser, the one released with GPT-2 in 2019, saying the same thing in Hindi takes seven times the tokens. I measured that on a thousand translated sentences. Then I measured how much of it has been fixed since, and built a tokeniser of my own to find out where the penalty comes from.",
+   "visual": "the Hindi-to-English token ratio for the 2019 tokeniser",
+   "say": "You pay for a language model by the token, and it can only hold so many tokens at once. On this tokeniser, the one released with G P T two in 2019, saying the same thing in Hindi takes seven times the tokens. I measured that on a thousand translated sentences. Then I measured how much of it has been fixed since, and built a tokeniser of my own to find out where the penalty comes from."
+  },
+  {
+   "id": "b03",
+   "chapter": "",
+   "scene": "title",
+   "p": {
+    "title": [
+     "Why the same sentence costs more",
+     "in Hindi than in English"
+    ],
+    "sub": "three tokenisers, fifteen languages, and one built from scratch"
+   },
+   "text": "Why the same sentence costs more in Hindi than in English.",
+   "visual": "title card",
+   "sfx": [
+    [
+     0.1,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b04",
+   "chapter": "The question",
+   "scene": "bullets",
+   "p": {
+    "head": "By the end you will be able to",
+    "items": [
+     "Run the tokenising algorithm by hand",
+     "Predict which text will be expensive",
+     "Explain why “characters ÷ 4” only works for English"
+    ],
+    "note": "and the penalty turns out to have nothing to do with Hindi being difficult"
+   },
+   "text": "By the end, you will be able to run the tokenising algorithm by hand, predict which text will be expensive, and explain why the rule of thumb, characters divided by four, only works for English. And you will see that the penalty has nothing to do with Hindi being a difficult language.",
+   "visual": "three outcomes"
+  },
+  {
+   "id": "b05",
+   "chapter": "1 · Text is bytes",
+   "scene": "utf8",
+   "p": {
+    "foot": "across the 997 sentences: 2.56 bytes per character in Hindi, 1.00 in English"
+   },
+   "text": "Start underneath the model. To a computer, text is a row of bytes. In the usual encoding, UTF-8, each English letter is one byte. Each Devanagari letter or vowel sign is three. So before any model is involved, the Hindi is already longer: across my thousand sentences, about two and a half bytes per character, against one.",
+   "visual": "an English word and a Hindi word as UTF-8 bytes",
+   "say": "Start underneath the model. To a computer, text is a row of bytes. In the usual encoding, U T F eight, each English letter is one byte. Each Dayva-nah-gah-ree letter or vowel sign is three. So before any model is involved, the Hindi is already longer: across my thousand sentences, about two and a half bytes per character, against one."
+  },
+  {
+   "id": "b06",
+   "chapter": "2 · Compress it, by hand",
+   "scene": "bpedemo",
+   "p": {
+    "from": 0,
+    "to": 1
+   },
+   "text": "A model could read the bytes directly, but then every text would be very long. So tokenisers compress. The method is called byte-pair encoding, and you can do it by hand. Take some text. Find the pair of neighbouring symbols that occurs most often. Replace every occurrence with one new symbol. That is one merge.",
+   "visual": "a short English phrase as bytes, then the first merge"
+  },
+  {
+   "id": "b07",
+   "chapter": "2 · Compress it, by hand",
+   "scene": "bpedemo",
+   "p": {
+    "from": 2,
+    "to": 5
+   },
+   "text": "Then do it again. And again. Common letter pairs become single tokens, then common syllables, then whole words. After five merges this phrase has gone from thirty-two tokens to eighteen, and the word “the” with its space is one token.",
+   "visual": "four more merges",
+   "sfx": [
+    [
+     0.9,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "id": "b08",
+   "chapter": "2 · Compress it, by hand",
+   "scene": "terminal",
+   "p": {
+    "label": "bpe.py · first merges learned from 800 English sentences",
+    "big": true,
+    "lines": [
+     "merge 1:  “␣” + “t”",
+     "merge 2:  “h” + “e”",
+     "merge 3:  “␣” + “a”",
+     "merge 4:  “i” + “n”",
+     "merge 5:  “␣t” + “he”   =  “␣the”"
+    ],
+    "hl": "“␣the”",
+    "note": "␣ marks a space · 2,000 merges in total"
+   },
+   "text": "I wrote that in under sixty lines of Python, and ran two thousand merges on eight hundred English sentences. The first things it learned: space t. H e. Space a. I n. And the fifth merge joins two earlier ones into space-the. Nobody told it what a word is. It found the most common English word by counting.",
+   "visual": "the first five merges from the real training run"
+  },
+  {
+   "id": "b08a",
+   "chapter": "2 · Compress it, by hand",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "To tokenise new text:",
+     "start from its bytes,",
+     "apply the same merges, in the same order."
+    ],
+    "accent": [
+     2
+    ],
+    "sub": "the list of merges is the tokeniser"
+   },
+   "text": "And that list of merges is the tokeniser. To tokenise new text, start from its bytes and apply the same merges in the same order. Text that looks like the training text collapses into a few tokens. Text that does not, stays as bytes.",
+   "visual": "how encoding works"
+  },
+  {
+   "id": "b09",
+   "chapter": "3 · What it never saw",
+   "scene": "ownbpe",
+   "p": {
+    "rows": 1,
+    "foot": "English: 3.2 bytes per token · Hindi: 1.0 byte per token"
+   },
+   "text": "Now the test. I gave my English-trained tokeniser text it had never seen. Held-out English: twenty-five thousand seven hundred bytes became seven thousand nine hundred tokens. More than three bytes per token. Held-out Hindi, the same sentences in translation: sixty-seven thousand bytes became sixty-six thousand nine hundred tokens. One token per byte. It compressed nothing.",
+   "visual": "tokens for held-out English and Hindi from the English-only tokeniser",
+   "sfx": [
+    [
+     0.6,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b10",
+   "chapter": "3 · What it never saw",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "A tokeniser is a compressor.",
+     "It only knows the patterns",
+     "it was trained on."
+    ],
+    "accent": [
+     1,
+     2
+    ],
+    "sub": "8.5 times the tokens for the same meaning"
+   },
+   "text": "That is the whole mechanism. A tokeniser is a compressor, and a compressor only knows the patterns it was trained on. Mine had never seen a Devanagari byte, so every byte stayed a token of its own. Eight and a half times the tokens, for the same meaning.",
+   "visual": "the mechanism in one sentence",
+   "say": "That is the whole mechanism. A tokeniser is a compressor, and a compressor only knows the patterns it was trained on. Mine had never seen a Dayva-nah-gah-ree byte, so every byte stayed a token of its own. Eight and a half times the tokens, for the same meaning."
+  },
+  {
+   "id": "b11",
+   "chapter": "3 · What it never saw",
+   "scene": "ownbpe",
+   "p": {
+    "rows": 2,
+    "foot": "same algorithm, same 2,000 merges: only the training text changed"
+   },
+   "text": "So I trained it again. Same algorithm, same two thousand merges, but on the English and the Hindi together. Hindi dropped from sixty-seven thousand tokens to nine thousand six hundred. English got a little worse, nine thousand one hundred instead of seven thousand nine hundred, because the two languages now share one budget of merges. They come out within about five percent of each other.",
+   "visual": "second row: trained on both languages"
+  },
+  {
+   "id": "b11a",
+   "chapter": "3 · What it never saw",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "2019 tokeniser: 50,257 entries",
+     "2023 tokeniser: 100,277 entries",
+     "2024 tokeniser: 200,019 entries"
+    ],
+    "accent": [
+     2
+    ],
+    "sub": "vocabulary sizes as reported by the tiktoken library"
+   },
+   "text": "This is the trade every tokeniser makes. The vocabulary is a fixed budget, and every entry spent on one language is an entry not spent on another. One way out is a bigger budget. The 2019 tokeniser has about fifty thousand entries. The 2023 one, a hundred thousand. The 2024 one, two hundred thousand.",
+   "visual": "vocabulary sizes of the three published tokenisers"
+  },
+  {
+   "id": "b12",
+   "chapter": "4 · The real tokenisers",
+   "scene": "gens",
+   "p": {
+    "upto": 3
+   },
+   "text": "The published tokenisers tell the same story at full size. On the same thousand sentences, GPT-2's tokeniser needs seven point two times as many tokens for Hindi as for English. The one used by GPT-4: four point eight times. The one used by GPT-4o: one point six.",
+   "visual": "the ratio for three generations of tokeniser",
+   "say": "The published tokenisers tell the same story at full size. On the same thousand sentences, G P T two's tokeniser needs seven point two times as many tokens for Hindi as for English. The one used by G P T four: four point eight times. The one used by G P T four oh: one point six.",
+   "sfx": [
+    [
+     0.75,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "id": "b13",
+   "chapter": "4 · The real tokenisers",
+   "scene": "tokchips",
+   "p": {
+    "enc": "gpt2",
+    "note": "red = a fragment of a letter: 96% of the Hindi tokens here"
+   },
+   "text": "Look closely at the 2019 tokens. Almost none of the Hindi ones are letters. They are thirds of letters: single bytes that mean nothing on their own. The model had to assemble every Hindi character from pieces before it could even begin on the words.",
+   "visual": "the 2019 tokens again, fragments marked"
+  },
+  {
+   "id": "b14",
+   "chapter": "4 · The real tokenisers",
+   "scene": "tokchips",
+   "p": {
+    "enc": "o200k_base"
+   },
+   "text": "And here is the same sentence on the newest of the three. Seven tokens in English. Ten in Hindi. Whole Hindi words are single tokens now. I cannot see what this tokeniser was trained on. But its vocabulary is the evidence: it has clearly seen a great deal of Hindi.",
+   "visual": "the same sentence under the 2024 tokeniser"
+  },
+  {
+   "id": "b15",
+   "chapter": "4 · The real tokenisers",
+   "scene": "langbars",
+   "p": {
+    "enc": "gpt2",
+    "max": 16,
+    "hl": [
+     "Hindi",
+     "Tamil"
+    ]
+   },
+   "text": "It was never only Hindi. Here are fifteen languages on the 2019 tokeniser. French and Spanish, about double. Russian, five and a half times. Hindi, seven. Bengali, nine. Telugu, twelve and a half. Tamil, nearly fifteen times the tokens of the English.",
+   "visual": "fifteen languages under the 2019 tokeniser"
+  },
+  {
+   "id": "b16",
+   "chapter": "4 · The real tokenisers",
+   "scene": "langbars",
+   "p": {
+    "enc": "o200k_base",
+    "max": 16,
+    "hl": [
+     "Hindi",
+     "Tamil"
+    ]
+   },
+   "text": "And the same fifteen on the 2024 tokeniser, drawn on the same scale. Everything has collapsed toward one. But not to one. French and German, about thirty percent more. Chinese, the closest, still needs twenty-seven percent more tokens than English. Hindi, fifty-eight percent more. Tamil and Telugu, nearly double.",
+   "visual": "the same languages under the 2024 tokeniser, same scale",
+   "sfx": [
+    [
+     0.3,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "id": "b17",
+   "chapter": "4 · The real tokenisers",
+   "scene": "bullets",
+   "p": {
+    "head": "What this comparison is, and is not",
+    "numbered": true,
+    "items": [
+     "The cost of saying the same thing, not the cost per word",
+     "One set of 997 translated sentences",
+     "Token counts only: prices and model quality not measured"
+    ]
+   },
+   "text": "Three cautions. These are translations, and languages differ in how many words they use, so this is the cost of saying the same thing, not the cost per word. It is one set of a thousand sentences. And I counted tokens only. I did not measure prices, and I did not measure how well any model understands Hindi.",
+   "visual": "limits of the comparison"
+  },
+  {
+   "id": "b18",
+   "chapter": "5 · What to do with this",
+   "scene": "bullets",
+   "p": {
+    "head": "In practice",
+    "numbered": true,
+    "items": [
+     "“Characters ÷ 4” is an English rule: 4.9 here, 3.1 for Hindi",
+     "Count, don't guess: it is one line of code",
+     "The tokeniser matters as much as the language"
+    ],
+    "note": "same Hindi text: 124,021 tokens on the 2023 tokeniser, 40,290 on the 2024 one"
+   },
+   "text": "Three practical things. One: characters divided by four is an English rule of thumb. On these sentences, English came to four point nine characters per token on the newest tokeniser, and Hindi to three point one. Two: count, don't guess. The library is free, and counting takes one line. Three: the tokeniser matters as much as the language. The same Hindi text needs three times fewer tokens on the 2024 tokeniser than on the 2023 one. And the limit on how much a model can read at once is counted in tokens too, so the same document in Hindi fills it sooner.",
+   "visual": "three practical points"
+  },
+  {
+   "id": "b19",
+   "chapter": "5 · What to do with this",
+   "scene": "terminal",
+   "p": {
+    "label": "counting tokens yourself",
+    "big": true,
+    "lines": [
+     ">>> import tiktoken",
+     ">>> enc = tiktoken.get_encoding(\"o200k_base\")",
+     ">>> len(enc.encode(\"No one was inside the apartment.\"))",
+     "7"
+    ],
+    "hl": "^7$",
+    "note": "tiktoken 0.14 · runs offline once the vocabulary file is downloaded · no API key"
+   },
+   "text": "Here it is. Load the tokeniser, encode your text, take the length. It runs on your own machine, with no model and no API key. If your prompts are in another language, or full of numbers or code, measure them before you estimate a bill.",
+   "visual": "three lines of Python that count tokens",
+   "say": "Here it is. Load the tokeniser, encode your text, take the length. It runs on your own machine, with no model and no A P I key. If your prompts are in another language, or full of numbers or code, measure them before you estimate a bill."
+  },
+  {
+   "id": "b20",
+   "chapter": "What to remember",
+   "scene": "bullets",
+   "p": {
+    "head": "Three things",
+    "numbered": true,
+    "items": [
+     "A tokeniser is a compressor trained on text",
+     "For Hindi: 7.2× in 2019, 1.6× in 2024",
+     "The penalty was never the language"
+    ]
+   },
+   "text": "Three things. One: a tokeniser is a compressor trained on text, and it charges more for whatever it saw less of. Two: for Hindi, that penalty was seven times in 2019 and is about one and a half now. Three: the penalty was never the language. I removed it on my own laptop, by changing nothing but the training text.",
+   "visual": "three numbered points"
+  },
+  {
+   "id": "b21",
+   "chapter": "What to remember",
+   "scene": "terminal",
+   "p": {
+    "label": "everything in this video",
+    "big": true,
+    "lines": [
+     "$ pip install tiktoken",
+     "$ python3 tokens.py"
+    ],
+    "note": "bpe.py: byte-pair encoding in under 60 lines · tokens.py: every count shown here"
+   },
+   "text": "The tokeniser I wrote and the script behind every number are two short files. The sentences come from FLORES-200, a freely licensed set of professional translations, linked in the description. Run the scripts, and try your own language.",
+   "visual": "the two commands"
+  },
+  {
+   "id": "b22",
+   "chapter": "",
+   "scene": "endcard",
+   "p": {
+    "next_label": "Next on Under Test",
+    "next": [
+     "You can see your CPU's caches",
+     "in a single graph"
+    ]
+   },
+   "text": "Thanks for watching. This is Under Test: real systems, measured. Next time: you can see your processor's caches in a single graph.",
+   "visual": "end card with space for YouTube end-screen elements"
+  }
+ ]
+}
