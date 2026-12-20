@@ -1,0 +1,20 @@
+id,beat,claim,evidence,source,status
+1,"b01-b02,b10","Four plateaus on a performance core: about 1.4, 3.9, 17.6 and 95 ns per access; 67 times from first to last","make_data.py medians over each plateau of P_random: L1 1.42, L2 3.88, L3 17.63, RAM 94.92; ratio 66.8",experiments/ep06-caches/results.json,OBSERVED (L3 plateau is the least flat: 14-25 ns)
+2,b05-b06,Benchmark: 64-byte nodes in one random cycle; each step depends on the last,chase.c (Sattolo shuffle; struct of 8 x uint64_t),experiments/ep06-caches/chase.c,OBSERVED
+3,b06,Cache line size is 64 bytes on this chip,coherency_line_size = 64 for every cache of cpu0 and cpu4 in sysfs,sysfs (2026-11-15),OBSERVED
+4,b07,28 sizes from 4 KB to about 380 MB; best of three timings per size; pinned to one performance core,"chase.c loop; results.json has 28 rows per run; largest 377,528,320 bytes",experiments/ep06-caches/results.json,OBSERVED
+5,b07a,"Caches are small fast memories beside each core; three levels, each larger and slower",General computer architecture; consistent with the sizes and times measured here,-,GENERAL KNOWLEDGE
+6,b08,"1.4 ns up to 36 KB, 3.8 ns at 53 KB; L1 data cache is 48 KB","P_random rows 36,864 -> 1.41 and 53,248 -> 3.77; sysfs index0 size 48K",experiments/ep06-caches/results.json,OBSERVED
+7,b09,L2 is 1.25 MB; L3 is 12 MB shared by all cores,sysfs: index2 1280K shared 0-1; index3 12288K shared 0-11,experiments/ep06-caches/results.json,OBSERVED
+8,b10a,"At 4.4 GHz one tick is under 0.25 ns; 1.4 ns is about 6 ticks, 95 ns over 400",1/4.4e9 = 0.227 ns; 1.42/0.227 = 6.2; 94.9/0.227 = 418. 4.4 GHz is cpuinfo_max_freq; the clock was not sampled in this test (stated on screen),arithmetic; ep03 results2.json env,"OBSERVED max freq; ASSUMED for this run, stated"
+9,b11a,"48 KB = about 6,000 8-byte numbers; 1.25 MB = about 160,000; 12 MB = about 1.5 million","49,152/8 = 6,144; 1,310,720/8 = 163,840; 12,582,912/8 = 1,572,864",arithmetic,VERIFIED
+10,b12,"Efficient core: L1 32 KB, L2 2 MB; about 7.5 ns in L2 and about 115 ns in memory","sysfs for cpu4; make_data.py medians E: L2 7.5, RAM 115.22",experiments/ep06-caches/results.json,OBSERVED
+11,b12a,The 2 MB L2 is shared by four efficient cores,sysfs index2 shared_cpu_list = 4-7,experiments/ep06-caches/results.json,OBSERVED
+12,b14,In order at 377 MB: 4.5 ns against 98 ns at random: 22 times; efficient core in order under 6 ns,P_seq last row 4.48; P_random last row 98.40; E_seq last row 5.68,experiments/ep06-caches/results.json,OBSERVED
+13,b14,'thirty times bigger than the largest cache',377.5 MB / 12 MB = 31,arithmetic,VERIFIED
+14,b15,The processor fetches ahead when the order is predictable,"Hardware prefetching: standard explanation, not measured here; narration says so",-,"NOT MEASURED, stated"
+15,b15a,"Summing 50 million numbers (400 MB): 0.033 s in order, 0.442 s in random order (13 times); efficient core 0.039 s and 1.289 s (33 times)","sumorder.c, three runs on cpu0 all within 0.032-0.034 and 0.441-0.445; one run on cpu4",experiments/ep06-caches/sumorder.json,OBSERVED
+16,b16,Huge pages: around 1.3 MB the time falls from 10.6 ns to 4.0 ns; efficient core in memory from about 125 to about 105 ns,"P_random 1,294,336 -> 10.58; P_random_huge -> 4.03; E_random last 126.6, E_random_huge last 106.6",experiments/ep06-caches/results.json,OBSERVED
+17,b16,The bump near 1 MB 'was address translation',Inference: the only change was page size (madvise MADV_HUGEPAGE). TLB misses were not counted directly,experiments/ep06-caches/results.json,INFERENCE from a controlled change
+18,b17,"Limits: one run per configuration, best of 3, machine not idle (load average 0.9 at start, 2.4 at end), clock not recorded",experiments/ep06-caches/results.json env,experiments/ep06-caches/results.json,LIMIT STATED
+19,b20,chase.c is under 50 lines,wc -l chase.c = 47,experiments/ep06-caches/chase.c,OBSERVED

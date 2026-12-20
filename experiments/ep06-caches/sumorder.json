@@ -1,0 +1,1 @@
+{"n": 50000000, "bytes": 400000000, "P": {"in_order_s": 0.033, "random_s": 0.442}, "E": {"in_order_s": 0.039, "random_s": 1.289}, "runs_P": [[0.032, 0.442], [0.034, 0.441], [0.033, 0.445]], "note": "best of 3 inside each run; P pinned to cpu0, E to cpu4; 2026-11-15, load average 0.5"}

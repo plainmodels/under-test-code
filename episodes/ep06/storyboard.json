@@ -1,0 +1,488 @@
+{
+ "episode": "ep06",
+ "title": "You can see your CPU's caches in a single graph",
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.93,
+ "gap": 0.6,
+ "tail": 11,
+ "beats": [
+  {
+   "id": "b01",
+   "chapter": "",
+   "scene": "staircase",
+   "p": {
+    "runs": [
+     "P_random"
+    ],
+    "drawTo": 0.7
+   },
+   "text": "This graph has four steps in it. I did not draw them. They are the shape of the processor in this laptop: three caches and then main memory, showing up as four different prices for the same operation. Reading one number.",
+   "visual": "the measured curve drawn point by point",
+   "sfx": [
+    [
+     0.7,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "chapter": "",
+   "scene": "ladder",
+   "p": {
+    "foot": "same instruction, same program: only the amount of data changed"
+   },
+   "text": "One point four nanoseconds. Three point nine. About seventeen. Ninety-five. Same instruction, same program. The only thing I changed was how much data the program was hopping around in.",
+   "visual": "the four plateau levels as bars"
+  },
+  {
+   "id": "b03",
+   "chapter": "",
+   "scene": "title",
+   "p": {
+    "title": [
+     "You can see your CPU's caches",
+     "in a single graph"
+    ],
+    "sub": "one loop, two kinds of core, four speeds of memory"
+   },
+   "text": "You can see your CPU's caches in a single graph.",
+   "visual": "title card",
+   "say": "You can see your C P U's caches in a single graph.",
+   "sfx": [
+    [
+     0.1,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b04",
+   "chapter": "The question",
+   "scene": "bullets",
+   "p": {
+    "head": "By the end you will be able to",
+    "items": [
+     "Run this benchmark on your own machine",
+     "Read your cache sizes off the graph",
+     "Tell in advance when code will be 60 times slower"
+    ]
+   },
+   "text": "By the end, you will be able to run this benchmark yourself, read your own cache sizes off the graph, and tell in advance whether a piece of code is going to be fast, or more than sixty times slower.",
+   "visual": "three outcomes"
+  },
+  {
+   "id": "b05",
+   "chapter": "1 · The benchmark",
+   "scene": "codehl",
+   "p": {
+    "label": "chase.c · the whole measurement",
+    "lines": [
+     "typedef struct { uint64_t next; uint64_t pad[7]; } node;   // 64 bytes",
+     "",
+     "uint64_t k = 0;",
+     "for (size_t i = 0; i < steps; i++)",
+     "    k = a[k].next;"
+    ],
+    "hl": [
+     4
+    ],
+    "at": 0.4,
+    "caption": "each step needs the result of the step before"
+   },
+   "text": "The whole benchmark is one line in a loop. There is an array of nodes, each exactly sixty-four bytes, each holding the position of the next node to visit. Follow the chain. Because every step needs the result of the one before, the processor cannot work ahead.",
+   "visual": "the node type and the loop"
+  },
+  {
+   "id": "b06",
+   "chapter": "1 · The benchmark",
+   "scene": "hop",
+   "p": {
+    "mode": "random",
+    "foot": "64 bytes is one cache line on this chip: every hop touches a new one"
+   },
+   "text": "The order is random: one big shuffled loop through every node, so the next address is a surprise every time. Why sixty-four bytes? Because that is the unit this processor's caches work in. The kernel reports a line size of sixty-four bytes, so every hop lands on a line it has not just used.",
+   "visual": "a pointer hopping at random around a grid of nodes"
+  },
+  {
+   "id": "b07",
+   "chapter": "1 · The benchmark",
+   "scene": "terminal",
+   "p": {
+    "label": "running it, pinned to one performance core",
+    "big": true,
+    "lines": [
+     "$ gcc -O2 -o chase chase.c",
+     "$ taskset -c 0 ./chase random",
+     "4096       1.44",
+     "53248      3.77",
+     "4366336    16.53",
+     "377528320  98.40"
+    ],
+    "hl": "1.44|3.77|16.53|98.40",
+    "note": "columns: bytes of data, nanoseconds per access · 4 of the 28 sizes shown"
+   },
+   "text": "I pinned the program to one performance core, so the measurement stays on one core and its caches. Then I timed millions of hops for twenty-eight sizes of data, from four kilobytes up to three hundred and eighty megabytes. For each size I kept the best of three timings.",
+   "visual": "the command and four of the output lines"
+  },
+  {
+   "id": "b07a",
+   "chapter": "2 · Four prices",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "Main memory: big, and slow.",
+     "So the processor keeps copies",
+     "in three small, fast caches."
+    ],
+    "accent": [
+     2
+    ],
+    "sub": "each one larger, and slower, than the one before"
+   },
+   "text": "First, what we are looking for. Main memory is big but, as you are about to see, slow. So the processor keeps copies of recently used data in small, fast memories right beside each core. Smaller is faster, so there is not one of them. There are three, each larger and slower than the one before. When the data is in none of them, the core has to go all the way out to main memory.",
+   "visual": "what a cache is"
+  },
+  {
+   "id": "b08",
+   "chapter": "2 · Four prices",
+   "scene": "staircase",
+   "p": {
+    "runs": [
+     "P_random"
+    ],
+    "static": true,
+    "lines": [
+     [
+      "P",
+      1
+     ]
+    ],
+    "lineAt": 0.3
+   },
+   "text": "Up to thirty-six kilobytes, every access costs one point four nanoseconds. At the next size, fifty-three kilobytes, it has jumped to three point eight. The kernel says this core's first-level data cache is forty-eight kilobytes. The step is exactly where the data stops fitting.",
+   "visual": "the first step, with the kernel's L1 size marked"
+  },
+  {
+   "id": "b09",
+   "chapter": "2 · Four prices",
+   "scene": "staircase",
+   "p": {
+    "runs": [
+     "P_random"
+    ],
+    "static": true,
+    "lines": [
+     [
+      "P",
+      1
+     ],
+     [
+      "P",
+      2
+     ],
+     [
+      "P",
+      3
+     ]
+    ],
+    "lineAt": 0.2
+   },
+   "text": "Each plateau is one cache. The second plateau runs out to about a megabyte. The second-level cache on this core is one and a quarter megabytes. Past it, about seventeen nanoseconds, until the data outgrows the third-level cache: twelve megabytes, shared by every core on the chip.",
+   "visual": "all three cache sizes marked on the curve"
+  },
+  {
+   "id": "b10",
+   "chapter": "2 · Four prices",
+   "scene": "ladder",
+   "p": {
+    "foot": "from the first step to the last: 67 times slower"
+   },
+   "text": "And then the cliff. Past twelve megabytes, nearly every hop goes all the way to main memory: about ninety-five nanoseconds. Sixty-seven times the price of the first step. Nothing in the program changed.",
+   "visual": "the four levels again, ratio stated",
+   "sfx": [
+    [
+     0.5,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b10a",
+   "chapter": "2 · Four prices",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "At 4.4 GHz, one clock tick",
+     "is under a quarter of a nanosecond.",
+     "95 ns is more than 400 ticks."
+    ],
+    "accent": [
+     2
+    ],
+    "sub": "4.4 GHz is this core's top speed; the clock was not recorded during this test"
+   },
+   "text": "To feel that number: at this core's top speed, one tick of its clock is under a quarter of a nanosecond. An access that hits the first cache costs about six ticks. One that goes to main memory costs more than four hundred. Four hundred ticks in which the core can do nothing with this chain but wait.",
+   "visual": "nanoseconds converted to clock ticks"
+  },
+  {
+   "id": "b11",
+   "chapter": "2 · Four prices",
+   "scene": "terminal",
+   "p": {
+    "label": "the sizes the kernel reports for this core",
+    "big": true,
+    "lines": [
+     "$ cd /sys/devices/system/cpu/cpu0/cache",
+     "$ cat index0/size index2/size index3/size",
+     "48K",
+     "1280K",
+     "12288K"
+    ],
+    "hl": "48K|1280K|12288K",
+    "note": "index0 = first-level data cache, index2 = second level, index3 = third level"
+   },
+   "text": "You do not have to take my word for those sizes. The kernel publishes them, one small file per cache, for every processor. Forty-eight kilobytes. Twelve hundred and eighty. Twelve thousand two hundred and eighty-eight. The graph agrees with all three.",
+   "visual": "the sysfs files and their contents"
+  },
+  {
+   "id": "b11a",
+   "chapter": "2 · Four prices",
+   "scene": "bullets",
+   "p": {
+    "head": "What fits where, in 8-byte numbers",
+    "items": [
+     "48 KB: about 6,000 numbers",
+     "1.25 MB: about 160,000 numbers",
+     "12 MB: about 1.5 million numbers"
+    ],
+    "note": "a table of a million numbers: third-level cache, about 17 ns per random lookup"
+   },
+   "text": "Turn those sizes into something you can count. Forty-eight kilobytes is about six thousand eight-byte numbers. One and a quarter megabytes is a hundred and sixty thousand. Twelve megabytes is a million and a half. So a table of a million numbers does not fit in the second-level cache. It lives in the third, and a random lookup in it costs about seventeen nanoseconds, not four.",
+   "visual": "cache sizes as counts of numbers"
+  },
+  {
+   "id": "b12",
+   "chapter": "3 · The other kind of core",
+   "scene": "staircase",
+   "p": {
+    "runs": [
+     "P_random",
+     "E_random"
+    ],
+    "lines": [
+     [
+      "E",
+      1
+     ],
+     [
+      "E",
+      2
+     ]
+    ],
+    "lineAt": 0.55,
+    "head": "the same test on an efficient core"
+   },
+   "text": "This laptop has two kinds of core, so it draws two staircases. Same program, same sizes, pinned to an efficient core instead. The efficient core's first cache is smaller, thirty-two kilobytes, and its first step comes earlier. Its second level is bigger, two megabytes, but slower: about seven and a half nanoseconds against three point nine. And in main memory it pays about a hundred and fifteen nanoseconds, against ninety-five.",
+   "visual": "the efficient core's curve drawn over the first"
+  },
+  {
+   "id": "b12a",
+   "chapter": "3 · The other kind of core",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "That 2 MB second-level cache",
+     "is shared by four efficient cores."
+    ],
+    "accent": [
+     1
+    ],
+    "sub": "shared_cpu_list: 4-7 · this test ran alone on one of them"
+   },
+   "text": "One catch in that two megabytes. The kernel says four efficient cores share it. I ran this test alone on one of them. With the three neighbours busy, expect less.",
+   "visual": "the sharing caveat"
+  },
+  {
+   "id": "b13",
+   "chapter": "4 · Order beats size",
+   "scene": "hop",
+   "p": {
+    "mode": "seq",
+    "foot": "same nodes, same sizes: visited in order"
+   },
+   "text": "Now one change. The same data, the same sizes, the same sixty-four-byte nodes. But visit them in order instead of at random.",
+   "visual": "the pointer walking the grid in order"
+  },
+  {
+   "id": "b14",
+   "chapter": "4 · Order beats size",
+   "scene": "staircase",
+   "p": {
+    "runs": [
+     "P_random",
+     "P_seq"
+    ],
+    "big": "22 times faster, on identical data"
+   },
+   "text": "The staircase is gone. At three hundred and eighty megabytes, thirty times bigger than the largest cache, each access costs four and a half nanoseconds. Not ninety-eight. Twenty-two times faster, on identical data. The efficient core, in order: under six.",
+   "visual": "the in-order curve, nearly flat, under the random one",
+   "sfx": [
+    [
+     0.6,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b15",
+   "chapter": "4 · Order beats size",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "Predictable order:",
+     "the processor fetches ahead.",
+     "Random order: it cannot."
+    ],
+    "accent": [
+     1
+    ],
+    "sub": "measured: the effect · not measured: the prefetcher itself"
+   },
+   "text": "The usual explanation is that the processor notices the pattern and fetches the next lines before the program asks. I measured the effect, not that mechanism. But the practical lesson does not depend on it. An array you walk in order will beat a linked structure scattered across memory, even when both hold exactly the same items.",
+   "visual": "the lesson, with what was and was not measured"
+  },
+  {
+   "id": "b15a",
+   "chapter": "4 · Order beats size",
+   "scene": "terminal",
+   "p": {
+    "label": "sumorder.c · add up the same 50 million numbers, two ways",
+    "big": true,
+    "lines": [
+     "$ taskset -c 0 ./sumorder",
+     "in order:      0.033 s",
+     "random order:  0.442 s",
+     "same total both times"
+    ],
+    "hl": "0.033 s|0.442 s",
+    "note": "400 MB of numbers · output reformatted · efficient core: 0.039 s and 1.289 s"
+   },
+   "text": "Here is that lesson as a program anyone might write. Fifty million numbers, four hundred megabytes of them. Add them up in order: three hundredths of a second. Add up the very same numbers in a shuffled order: forty-four hundredths. Thirteen times slower, for the same total. On an efficient core, thirty-three times slower.",
+   "visual": "summing in order against summing in random order"
+  },
+  {
+   "id": "b15b",
+   "chapter": "4 · Order beats size",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "The textbook counts steps.",
+     "The machine charges",
+     "by where the steps land."
+    ],
+    "accent": [
+     1,
+     2
+    ]
+   },
+   "text": "If a hash table or a linked list has ever felt slower than the textbook promised, this is usually why. The textbook counts steps. The machine charges by where those steps land.",
+   "visual": "the point of the section"
+  },
+  {
+   "id": "b16",
+   "chapter": "5 · Not only caches",
+   "scene": "staircase",
+   "p": {
+    "runs": [
+     "P_random",
+     "P_random_huge"
+    ],
+    "head": "ordinary 4 KB pages against huge pages"
+   },
+   "text": "One more test, because caches are not the whole story. Every access also needs its address translated, and the processor keeps only a small table of recent translations. So I asked the kernel for huge pages, which need far fewer entries. Look around one megabyte. With ordinary pages, ten and a half nanoseconds. With huge pages, four. That bump was never the cache. It was address translation. The efficient core gained more: in main memory it went from about a hundred and twenty-five nanoseconds to about a hundred and five.",
+   "visual": "the same curve with huge pages"
+  },
+  {
+   "id": "b17",
+   "chapter": "5 · Not only caches",
+   "scene": "bullets",
+   "p": {
+    "head": "What I did not do",
+    "numbered": true,
+    "items": [
+     "One run per configuration, best of 3 timings per size",
+     "The laptop was not perfectly idle",
+     "The clock speed was not recorded this time"
+    ],
+    "note": "the steps are far larger than the noise; the small wiggles are not"
+   },
+   "text": "And the limits. This is one run per configuration, the best of three timings at each size, on a laptop that was not perfectly idle, and this time I did not record the clock speed. The steps are far too large for any of that to matter. The small wiggles between them are not to be trusted.",
+   "visual": "limits of the measurement"
+  },
+  {
+   "id": "b18",
+   "chapter": "6 · What to do with this",
+   "scene": "bullets",
+   "p": {
+    "head": "In practice",
+    "numbered": true,
+    "items": [
+     "Know your sizes: 48 KB, 1.25 MB, 12 MB on this chip",
+     "Walk memory in order when you can",
+     "Benchmark at the size you will really run"
+    ]
+   },
+   "text": "What to do with it. One: know your sizes. Forty-eight kilobytes, one and a quarter megabytes, twelve megabytes on this chip. If the data your code keeps touching fits under one of those lines, you are on that step. Two: walk memory in order whenever you can. Three: benchmark at the size you will really run. A test that fits in cache tells you nothing about one that does not.",
+   "visual": "three practical points"
+  },
+  {
+   "id": "b19",
+   "chapter": "What to remember",
+   "scene": "bullets",
+   "p": {
+    "head": "Three things",
+    "numbered": true,
+    "items": [
+     "Memory has four speeds, not one",
+     "The steps sit at the cache sizes the kernel reports",
+     "Order beats size"
+    ]
+   },
+   "text": "Three things. One: memory is not one speed. On this laptop it is four, from one and a half nanoseconds to nearly a hundred. Two: the steps sit exactly where the kernel says the caches end. Three: order beats size. In order, a third of a gigabyte was cheap.",
+   "visual": "three numbered points"
+  },
+  {
+   "id": "b20",
+   "chapter": "What to remember",
+   "scene": "terminal",
+   "p": {
+    "label": "draw your own staircase",
+    "big": true,
+    "lines": [
+     "$ gcc -O2 -o chase chase.c",
+     "$ taskset -c 0 ./chase random",
+     "$ taskset -c 0 ./chase seq"
+    ],
+    "note": "chase.c is under 50 lines of C · caches.py runs every configuration shown here"
+   },
+   "text": "The benchmark is under fifty lines of C. Compile it, pin it to a core, and draw your own staircase. I would like to see what your machine draws.",
+   "visual": "the commands"
+  },
+  {
+   "id": "b21",
+   "chapter": "",
+   "scene": "endcard",
+   "p": {
+    "next_label": "Next on Under Test",
+    "next": [
+     "Does sorted data still run faster?",
+     "A famous question, re-run"
+    ]
+   },
+   "text": "Thanks for watching. This is Under Test: real systems, measured. Next time: does sorted data still run faster? A famous question, re-run on this laptop.",
+   "visual": "end card with space for YouTube end-screen elements"
+  }
+ ]
+}

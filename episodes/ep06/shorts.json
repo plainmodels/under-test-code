@@ -1,0 +1,77 @@
+[
+ {
+  "id": "short1_four_steps",
+  "title": "Your CPU's caches, visible as four steps in one graph",
+  "head": [
+   "One loop.",
+   "Four speeds of memory."
+  ],
+  "beats": [
+   "b01",
+   "b02"
+  ],
+  "sx": 150,
+  "sw": 1640,
+  "tag": "Full video: you can see your CPU's caches in a single graph",
+  "thumb": {
+   "big": [
+    "1.4 ns",
+    "TO 95 ns"
+   ],
+   "small": "same instruction, more data",
+   "beat": "b02",
+   "at": 0.95
+  },
+  "description": "One loop, one line of C. Reading one number cost 1.4 ns, 3.9 ns, about 17 ns or 95 ns on this laptop, depending only on how much data the program was hopping around in: three caches and main memory, as four steps. From the full video on Under Test: \"You can see your CPU's caches in a single graph\". #cpu #programming #computerscience\n\nSubscribe: https://www.youtube.com/@UnderTestLab?sub_confirmation=1"
+ },
+ {
+  "id": "short2_order",
+  "title": "Same data, visited in order: 22 times faster",
+  "head": [
+   "Same data. Same sizes.",
+   "Only the order changed."
+  ],
+  "beats": [
+   "b13",
+   "b14"
+  ],
+  "sx": 150,
+  "sw": 1640,
+  "tag": "Full video: why order beats size in memory",
+  "thumb": {
+   "big": [
+    "22×",
+    "FASTER"
+   ],
+   "small": "same data, visited in order",
+   "beat": "b14",
+   "at": 0.95
+  },
+  "description": "Same 64-byte nodes, same 380 MB of data. Visited at random: about 98 ns per access. Visited in order: 4.5 ns. 22 times faster on identical data. From the full video on Under Test: \"You can see your CPU's caches in a single graph\". #cpu #programming #computerscience\n\nSubscribe: https://www.youtube.com/@UnderTestLab?sub_confirmation=1"
+ },
+ {
+  "id": "short3_sum",
+  "title": "Add up 50 million numbers: 0.03 s or 0.44 s?",
+  "head": [
+   "Add up 50 million numbers.",
+   "Twice. Same total."
+  ],
+  "beats": [
+   "b15a",
+   "b15b"
+  ],
+  "sx": 120,
+  "sw": 1700,
+  "tag": "Full video: memory has four speeds, measured",
+  "thumb": {
+   "big": [
+    "0.03 s",
+    "OR 0.44 s"
+   ],
+   "small": "same numbers, different order",
+   "beat": "b15a",
+   "at": 0.95
+  },
+  "description": "50 million numbers, 400 MB. Added up in order: 0.03 s. The same numbers added up in a shuffled order: 0.44 s. Same total, 13 times slower (33 times on an efficient core). From the full video on Under Test: \"You can see your CPU's caches in a single graph\". #cpu #programming #computerscience\n\nSubscribe: https://www.youtube.com/@UnderTestLab?sub_confirmation=1"
+ }
+]
