@@ -1,0 +1,21 @@
+id,beat,claim,evidence,source,status
+1,"b01,b23","Optimiser off, performance core: 4.1 ns per number random, 1.2 ns sorted: 3.5 times",experiments/ep07-branches/results.json levels.P.O0: 4.1281 and 1.1918; ratio 3.46,experiments/ep07-branches/results.json,OBSERVED
+2,b02,'one of the best-known questions ever asked about programming',The Stack Overflow question 11227809 is widely cited as the site's highest-voted; vote count not retrieved (the topic study could not fetch the page),stackoverflow.com/questions/11227809,NOT VERIFIED: wording kept general
+3,b06,Processors guess at branches and discard work on a wrong guess,Standard description of speculative execution (Intel optimisation manual); not measured here; said on screen,-,GENERAL KNOWLEDGE
+4,b07-b08,"Toy predictor: 27 of 28 right on sorted data, 13 of 28 on random",Computed live in the animation from 28 pseudo-random values with the rule 'same as last time'; labelled as a toy,pipeline/engine/engine.js S.predict,"ILLUSTRATION, labelled"
+5,b09,"Share-of-random sweep on the performance core: 1.9 ns at 0%, 2.6 at 50%, 4.3 at 100%","experiments/ep07-branches/results.json frac.P: 1.85, 2.60, 4.34",experiments/ep07-branches/results.json,OBSERVED
+6,b10,Efficient core: 6.1 ns at 100% random against 4.3; 40% slower,"experiments/ep07-branches/results.json frac.E last 6.11; 6.11/4.34 = 1.41. (At 0% the efficient core measured 1.30 against 1.85: visible on the chart, not explained)",experiments/ep07-branches/results.json,OBSERVED
+7,b11,"Efficient core, optimiser off: 6.1 random, 1.9 sorted; a little over 3 times",experiments/ep07-branches/results.json levels.E.O0: 6.07 and 1.88; ratio 3.2,experiments/ep07-branches/results.json,OBSERVED
+8,b11a,"About 6 ns per wrong guess, about 25 clock ticks","(4.13 - 1.19) / 0.5 = 5.9 ns, assuming half the branches mispredict on random data; x 4.4 GHz = 26 ticks. Clock not sampled",arithmetic on experiments/ep07-branches/results.json,"ESTIMATE, labelled"
+9,b12-b13,"Pattern-length sweep: 0.6 to 1.6 ns up to 4,096; 1.9 at 8,192; 3.6 at 16,384; 4.4 at 32,768; efficient core gives way at the same place","experiments/ep07-branches/results.json period.P and period.E (E: 3.1 at 8,192, 5.1 at 16,384, 6.1 at 32,768). The curve is bumpy between 16 and 512",experiments/ep07-branches/results.json,OBSERVED
+10,b13,'can memorise a random sequence of several thousand branches',Inference from timing; mispredictions not counted,-,INFERENCE from timing
+11,b13a,"Most real branches are patterns (loop ends, rare error checks)","General observation, no measurement",-,JUDGEMENT
+12,b14,Misprediction counters need administrator rights here,/proc/sys/kernel/perf_event_paranoid = 4; perf stat refused; a root run was offered and not authorised,this machine (2026-11-15),OBSERVED
+13,b15,"-O1: 0.48 ns random, 0.47 sorted","experiments/ep07-branches/results.json levels.P.O1: 0.4805, 0.4708",experiments/ep07-branches/results.json,OBSERVED
+14,b16,Unoptimised inner loop: cmp $0x7f then jle,"objdump -d branch_O0, lines at 15bd and 15c0",experiments/ep07-branches/branch_O0,OBSERVED
+15,b17,-O1 inner loop uses cmovge and has no jump on the data,"objdump -d branch_O1, lines 1400-1419",experiments/ep07-branches/branch_O1,OBSERVED
+16,b18,"-O2 and -O3: vector instructions, 0.245 ns per number sorted or not; 17 times faster than -O0 random",objdump shows pcmpgtd/pand/paddq; experiments/ep07-branches/results.json 0.2483/0.2453 and 0.2447/0.2459; 4.13/0.245 = 16.9,experiments/ep07-branches/results.json,OBSERVED
+17,b18a,The conditional move does the addition every time; with expensive work the compiler might keep the branch,"First part visible in the -O1 code (add before cmp); second part is reasoning, not tested",-,OBSERVED + REASONING
+18,b21,objdump | grep cmov prints the cmovge line,Real output line from branch_O1,experiments/ep07-branches,OBSERVED
+19,b22,"Limits: gcc 15.2, one laptop, one run per point, best of 3",experiments/ep07-branches/results.json env: gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0; load average 0.9 to 1.2,experiments/ep07-branches/results.json,LIMIT STATED
+20,b24,The script takes about three minutes,"branches.py wall time on this machine, about 3 minutes",-,OBSERVED (approximate)

@@ -1,0 +1,482 @@
+{
+ "episode": "ep07",
+ "title": "Does sorted data still run faster?",
+ "voice": "af_heart",
+ "lang": "en-us",
+ "speed": 0.93,
+ "gap": 0.6,
+ "tail": 11,
+ "beats": [
+  {
+   "id": "b01",
+   "chapter": "",
+   "scene": "levels",
+   "p": {
+    "upto": 1,
+    "at": 0.3,
+    "head": "add up the numbers that are 128 or more · 32,768 numbers · nanoseconds per number"
+   },
+   "text": "This loop adds up the numbers in an array that are at least a hundred and twenty-eight. On thirty-two thousand random numbers it takes four point one nanoseconds per number. Sort the numbers first and change nothing else: one point two. Three and a half times faster, for the same numbers and the same answer.",
+   "visual": "random against sorted, optimiser off",
+   "sfx": [
+    [
+     0.7,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b02",
+   "chapter": "",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "The famous answer:",
+     "the branch predictor.",
+     "With the optimiser on: no difference at all."
+    ],
+    "accent": [
+     2
+    ]
+   },
+   "text": "That is one of the best-known questions ever asked about programming, and the famous answer is two words: branch prediction. It is a good answer. But on this laptop, with the compiler's optimiser switched on, the effect does not exist. Sorted and unsorted run at exactly the same speed. This video is about both halves of that.",
+   "visual": "the two halves of the story"
+  },
+  {
+   "id": "b03",
+   "chapter": "",
+   "scene": "title",
+   "p": {
+    "title": [
+     "Does sorted data",
+     "still run faster?"
+    ],
+    "sub": "a famous question, re-run on one laptop with four compiler settings"
+   },
+   "text": "Does sorted data still run faster?",
+   "visual": "title card",
+   "sfx": [
+    [
+     0.1,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b04",
+   "chapter": "The question",
+   "scene": "bullets",
+   "p": {
+    "head": "By the end you will be able to",
+    "items": [
+     "Explain what a branch predictor does",
+     "Tell when a branch is expensive",
+     "Check whether your branch even exists"
+    ]
+   },
+   "text": "By the end, you will be able to explain what a branch predictor does, tell when a branch is expensive, and check in the machine code whether your branch even exists. And you will see why the famous answer is right, and still not the end of the story.",
+   "visual": "three outcomes"
+  },
+  {
+   "id": "b05",
+   "chapter": "1 · The guess",
+   "scene": "codehl",
+   "p": {
+    "label": "branch.c · the loop",
+    "lines": [
+     "for (int r = 0; r < reps; r++)",
+     "    for (int i = 0; i < N; i++)",
+     "        if (data[i] >= 128)",
+     "            sum += data[i];"
+    ],
+    "hl": [
+     2
+    ],
+    "at": 0.4,
+    "caption": "the “if” becomes a branch: a fork in the machine code"
+   },
+   "text": "Here is the loop. For each number: if it is at least a hundred and twenty-eight, add it to the sum. That “if” becomes a branch: a fork in the machine code, where the processor has to go one of two ways.",
+   "visual": "the loop with the if highlighted"
+  },
+  {
+   "id": "b06",
+   "chapter": "1 · The guess",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "The processor does not wait to find out.",
+     "It guesses, and keeps working.",
+     "A wrong guess throws that work away."
+    ],
+    "accent": [
+     1
+    ],
+    "sub": "general description of speculative execution; not measured here"
+   },
+   "text": "And here is the catch. A modern processor does not wait to find out which way. It has many instructions in progress at once, so it guesses, and carries on down the guessed path. When the guess is right, nothing is lost. When it is wrong, everything it started after the guess is thrown away, and it begins again from the fork.",
+   "visual": "what a misprediction costs"
+  },
+  {
+   "id": "b07",
+   "chapter": "1 · The guess",
+   "scene": "predict",
+   "p": {
+    "mode": "sorted"
+   },
+   "text": "With sorted data, guessing is easy. A long run of small numbers: skip, skip, skip. Then one change, and a long run of large ones: add, add, add. Even the simplest possible rule, guess the same as last time, is wrong only once.",
+   "visual": "a toy predictor on sorted data"
+  },
+  {
+   "id": "b08",
+   "chapter": "1 · The guess",
+   "scene": "predict",
+   "p": {
+    "mode": "random"
+   },
+   "text": "With random data there is no pattern to find. About half the guesses are wrong, however clever the predictor is, because the next number really is a coin toss. And every wrong guess costs.",
+   "visual": "the toy predictor on random data",
+   "sfx": [
+    [
+     0.8,
+     "tick"
+    ]
+   ]
+  },
+  {
+   "id": "b09",
+   "chapter": "2 · Measuring the cost",
+   "scene": "xy",
+   "p": {
+    "kind": "frac",
+    "cores": [
+     "P"
+    ],
+    "head": "share of the numbers that are random (the rest are always added)",
+    "xlabel": "share of unpredictable numbers"
+   },
+   "text": "If that story is right, the cost should rise smoothly as the data gets less predictable. So I mixed it: some share of the numbers random, the rest always large. On the performance core, with nothing random, one point nine nanoseconds per number. With half random, two point six. With everything random, four point three.",
+   "visual": "time against the share of random numbers, performance core"
+  },
+  {
+   "id": "b10",
+   "chapter": "2 · Measuring the cost",
+   "scene": "xy",
+   "p": {
+    "kind": "frac",
+    "cores": [
+     "P",
+     "E"
+    ],
+    "head": "share of the numbers that are random (the rest are always added)",
+    "xlabel": "share of unpredictable numbers"
+   },
+   "text": "The efficient core pays more for the same coin tosses: six point one nanoseconds when everything is random, against four point three. On fully random data it is the slower core by forty percent.",
+   "visual": "the same sweep on the efficient core"
+  },
+  {
+   "id": "b11",
+   "chapter": "2 · Measuring the cost",
+   "scene": "levels",
+   "p": {
+    "upto": 1,
+    "core": "E",
+    "at": 0.2
+   },
+   "text": "And the headline result holds on both. Efficient core, random: six point one. Sorted: one point nine. A little over three times faster, just as on the performance core.",
+   "visual": "random against sorted on the efficient core"
+  },
+  {
+   "id": "b11a",
+   "chapter": "2 · Measuring the cost",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "random − sorted = 2.9 ns per number",
+     "about half the guesses are wrong",
+     "≈ 6 ns per wrong guess"
+    ],
+    "accent": [
+     2
+    ],
+    "sub": "an estimate: assumes half the branches are mispredicted · about 25 clock ticks at 4.4 GHz"
+   },
+   "text": "From those two numbers you can estimate what one wrong guess costs. Random data takes two point nine nanoseconds longer per number than sorted. If about half the guesses on random data are wrong, each wrong guess costs about six nanoseconds. At this core's top speed, that is around twenty-five ticks of its clock, thrown away each time. That is an estimate, not a measurement, but it is the right size.",
+   "visual": "an estimate of the cost of one misprediction"
+  },
+  {
+   "id": "b12",
+   "chapter": "3 · How much can it learn?",
+   "scene": "xy",
+   "p": {
+    "kind": "period",
+    "cores": [
+     "P"
+    ],
+    "head": "a random pattern of adds and skips, of fixed length, repeated to fill the array",
+    "xlabel": "length of the repeating pattern (numbers)"
+   },
+   "text": "Random data never repeats. So how long a pattern can the predictor learn? I filled the array with a random sequence of adds and skips of a fixed length, repeated over and over. A pattern two numbers long, or four thousand numbers long: it makes little difference. Between about half a nanosecond and one and a half. The predictor has learned it.",
+   "visual": "time against pattern length, performance core"
+  },
+  {
+   "id": "b13",
+   "chapter": "3 · How much can it learn?",
+   "scene": "xy",
+   "p": {
+    "kind": "period",
+    "cores": [
+     "P",
+     "E"
+    ],
+    "head": "a random pattern of adds and skips, of fixed length, repeated to fill the array",
+    "xlabel": "length of the repeating pattern (numbers)",
+    "big": "learned up to a few thousand; lost by 16,000"
+   },
+   "text": "At eight thousand it begins to slip. At sixteen thousand: three point six nanoseconds. At thirty-two thousand the pattern still repeats on every pass through the array, and the predictor no longer keeps up: four point four, the same as random. The efficient core gives way at the same place. So this processor can, in effect, memorise a random sequence of several thousand branches.",
+   "visual": "both cores; the point where learning fails",
+   "sfx": [
+    [
+     0.6,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b13a",
+   "chapter": "3 · How much can it learn?",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "Most real branches are patterns:",
+     "loops that end, checks that never fire."
+    ],
+    "accent": [
+     1
+    ],
+    "sub": "which is why prediction usually works, and why random data is the worst case"
+   },
+   "text": "This is why branch prediction works so well in ordinary programs. Most real branches are not coin tosses. They are loops that run a hundred times and then stop, or error checks that almost never fire. Patterns. Random data is the worst case, not the normal one.",
+   "visual": "why prediction usually works"
+  },
+  {
+   "id": "b14",
+   "chapter": "3 · How much can it learn?",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "Measured: time.",
+     "Not measured: mispredictions."
+    ],
+    "accent": [
+     1
+    ],
+    "sub": "the counters need administrator rights on this machine (perf_event_paranoid = 4)"
+   },
+   "text": "I have to be careful here. This machine does not let an ordinary user read its misprediction counters, so everything you have seen is time, not a count of wrong guesses. The times fit the story very well. They are not the same thing as counting.",
+   "visual": "what was and was not measured"
+  },
+  {
+   "id": "b15",
+   "chapter": "4 · Turn the optimiser on",
+   "scene": "levels",
+   "p": {
+    "upto": 2,
+    "at": 0.3
+   },
+   "text": "Everything so far was compiled with the optimiser off, which nobody ships. So turn it on, at the first level. Random data: zero point four eight nanoseconds per number. Sorted: zero point four seven. The famous difference is gone.",
+   "visual": "level 1 added: the two bars are equal",
+   "sfx": [
+    [
+     0.6,
+     "hit"
+    ]
+   ]
+  },
+  {
+   "id": "b16",
+   "chapter": "4 · Turn the optimiser on",
+   "scene": "codehl",
+   "p": {
+    "label": "objdump -d · the inner loop, optimiser off",
+    "lines": [
+     "mov    (%rdx,%rax,1),%eax",
+     "cmp    $0x7f,%eax",
+     "jle    15df <main+0x2da>",
+     "...",
+     "add    %rax,-0x20(%rbp)"
+    ],
+    "hl": [
+     1,
+     2
+    ],
+    "at": 0.3,
+    "caption": "compare, then a conditional jump: this is the branch"
+   },
+   "text": "Here is why. This is the machine code with the optimiser off. Load the number. Compare it with a hundred and twenty-seven. Then a conditional jump: if it is less or equal, skip over the addition. That jump is the branch the processor has to guess.",
+   "visual": "the unoptimised machine code"
+  },
+  {
+   "id": "b17",
+   "chapter": "4 · Turn the optimiser on",
+   "scene": "codehl",
+   "p": {
+    "label": "objdump -d · the inner loop at -O1",
+    "lines": [
+     "mov    (%rax),%ecx",
+     "movslq %ecx,%rdx",
+     "add    %r12,%rdx",
+     "cmp    $0x80,%ecx",
+     "cmovge %rdx,%r12"
+    ],
+    "hl": [
+     4
+    ],
+    "at": 0.3,
+    "caption": "conditional move: nothing to guess, so nothing to get wrong"
+   },
+   "text": "And this is the same loop at the first optimisation level. Load the number. Work out what the sum would be if we added it. Compare. Then a conditional move: keep the new sum, or keep the old one. There is no jump. Both outcomes take the same path, so there is nothing to guess, and nothing to get wrong.",
+   "visual": "the -O1 machine code with the conditional move"
+  },
+  {
+   "id": "b18",
+   "chapter": "4 · Turn the optimiser on",
+   "scene": "levels",
+   "p": {
+    "upto": 4,
+    "at": 0.25,
+    "foot": "level 2 and 3: 0.245 ns per number, sorted or not"
+   },
+   "text": "At levels two and three the compiler goes further and rewrites the loop with vector instructions. Zero point two four five nanoseconds per number, sorted or not. That is seventeen times faster than the unoptimised loop on random data, and sorting had nothing to do with it.",
+   "visual": "all four optimisation levels"
+  },
+  {
+   "id": "b18a",
+   "chapter": "4 · Turn the optimiser on",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "The conditional move is not free:",
+     "it does the addition every time."
+    ],
+    "accent": [
+     1
+    ],
+    "sub": "cheap work behind the “if”: remove the branch · expensive work: the compiler may keep it"
+   },
+   "text": "The trick is not free. The conditional move does the addition every single time, even when the result is about to be discarded. For one cheap addition that is a bargain. If the work behind the “if” were expensive, the compiler might well keep the branch, and then the order of your data would matter again.",
+   "visual": "the price of removing a branch"
+  },
+  {
+   "id": "b19",
+   "chapter": "4 · Turn the optimiser on",
+   "scene": "statement",
+   "p": {
+    "lines": [
+     "The explanation is right.",
+     "For this loop, with this compiler,",
+     "the branch no longer exists."
+    ],
+    "accent": [
+     2
+    ]
+   },
+   "text": "So is the famous answer wrong? No. The explanation is right, and you have just watched it work. What has changed is that for this particular loop, with this compiler, the branch no longer exists. The question to ask is not whether your data is sorted. It is whether your branch survived.",
+   "visual": "the conclusion of the section"
+  },
+  {
+   "id": "b20",
+   "chapter": "5 · What to do with this",
+   "scene": "bullets",
+   "p": {
+    "head": "In practice",
+    "numbered": true,
+    "items": [
+     "A branch is cheap when predictable, expensive when a coin toss",
+     "Look at the machine code, or measure both ways",
+     "Benchmark with the flags you ship"
+    ]
+   },
+   "text": "Three practical things. One: a branch is cheap when it is predictable and expensive when it is a coin toss, and patterns count as predictable, even long ones. Two: do not assume. Look at the machine code, or measure both ways. Three: benchmark with the flags you actually ship. An unoptimised test can show you an effect your real program does not have.",
+   "visual": "three practical points"
+  },
+  {
+   "id": "b21",
+   "chapter": "5 · What to do with this",
+   "scene": "terminal",
+   "p": {
+    "label": "is the branch still there?",
+    "big": true,
+    "lines": [
+     "$ gcc -O1 -o branch_O1 branch.c",
+     "$ objdump -d branch_O1 | grep cmov",
+     "    140e:  cmovge %rdx,%r12"
+    ],
+    "hl": "cmovge",
+    "note": "a cmov in the hot loop means the compiler removed the branch"
+   },
+   "text": "Checking takes one line. Disassemble the program and look for a conditional move in the loop you care about. If it is there, the compiler has already removed the branch for you.",
+   "visual": "the command that finds the conditional move"
+  },
+  {
+   "id": "b22",
+   "chapter": "5 · What to do with this",
+   "scene": "bullets",
+   "p": {
+    "head": "Limits",
+    "numbered": true,
+    "items": [
+     "One laptop, one compiler: gcc 15.2",
+     "One run per point, best of 3 timings",
+     "Time measured; mispredictions not counted"
+    ]
+   },
+   "text": "And the limits. One laptop and one compiler, gcc fifteen point two. Another compiler, or another version, may keep the branch where this one removed it. One run per point, best of three timings. And time, not misprediction counts.",
+   "visual": "limits of the measurement"
+  },
+  {
+   "id": "b23",
+   "chapter": "What to remember",
+   "scene": "bullets",
+   "p": {
+    "head": "Three things",
+    "numbered": true,
+    "items": [
+     "The processor guesses at every branch",
+     "Unoptimised: sorted is 3.5 times faster",
+     "Optimised: the branch is gone, and so is the effect"
+    ]
+   },
+   "text": "Three things. One: the processor guesses at every branch, and a wrong guess is expensive. Two: with the optimiser off, sorted data really is three and a half times faster on this laptop. Three: with it on, the branch is gone, and so is the effect.",
+   "visual": "three numbered points"
+  },
+  {
+   "id": "b24",
+   "chapter": "What to remember",
+   "scene": "terminal",
+   "p": {
+    "label": "everything in this video",
+    "big": true,
+    "lines": [
+     "$ python3 branches.py"
+    ],
+    "note": "branch.c: the loop and its four kinds of data · branches.py: every timing shown here"
+   },
+   "text": "The loop and the script that timed it are two short files. Run them on your machine, with your compiler, and see which of your branches survive. The whole thing takes about three minutes.",
+   "visual": "the command"
+  },
+  {
+   "id": "b25",
+   "chapter": "",
+   "scene": "endcard",
+   "p": {
+    "next_label": "Next on Under Test",
+    "next": [
+     "Linux is not eating your RAM"
+    ]
+   },
+   "text": "Thanks for watching. This is Under Test: real systems, measured. Next time: Linux is not eating your RAM.",
+   "visual": "end card with space for YouTube end-screen elements",
+   "say": "Thanks for watching. This is Under Test: real systems, measured. Next time: Linux is not eating your ram."
+  }
+ ]
+}

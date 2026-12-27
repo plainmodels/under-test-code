@@ -1,0 +1,77 @@
+[
+ {
+  "id": "short1_sorted_faster",
+  "title": "Sort the data first and this loop runs 3.5 times faster",
+  "head": [
+   "Same numbers. Same loop.",
+   "Sorted: 3.5 times faster."
+  ],
+  "beats": [
+   "b01",
+   "b08"
+  ],
+  "sx": 100,
+  "sw": 1740,
+  "tag": "Full video: does sorted data still run faster?",
+  "thumb": {
+   "big": [
+    "SORTED",
+    "3.5× FASTER"
+   ],
+   "small": "same numbers, same loop",
+   "beat": "b01",
+   "at": 0.95
+  },
+  "description": "A loop adds up the numbers in an array that are at least 128. On 32,000 random numbers: 4.1 ns per number. Sort them first, change nothing else: 1.2 ns. Same answer, 3.5 times faster (optimiser off). From the full video on Under Test: \"Does sorted data still run faster?\". #programming #cpu #computerscience\n\nSubscribe: https://www.youtube.com/@UnderTestLab?sub_confirmation=1"
+ },
+ {
+  "id": "short2_optimiser",
+  "title": "Turn the optimiser on and the famous speed-up disappears",
+  "head": [
+   "The famous speed-up.",
+   "Then: optimiser on."
+  ],
+  "beats": [
+   "b15",
+   "b17"
+  ],
+  "sx": 130,
+  "sw": 1680,
+  "tag": "Full video: the compiler deleted the branch",
+  "thumb": {
+   "big": [
+    "0.48 ns",
+    "VS 0.47 ns"
+   ],
+   "small": "optimiser on: no difference",
+   "beat": "b15",
+   "at": 0.95
+  },
+  "description": "Compiled with gcc -O1, the same loop takes 0.48 ns per number on random data and 0.47 ns on sorted data. The compiler replaced the branch with a conditional move, so there is nothing left to guess. From the full video on Under Test: \"Does sorted data still run faster?\". #programming #cpu #computerscience\n\nSubscribe: https://www.youtube.com/@UnderTestLab?sub_confirmation=1"
+ },
+ {
+  "id": "short3_memorise",
+  "title": "Your CPU can memorise thousands of random coin tosses",
+  "head": [
+   "How long a random pattern",
+   "can a CPU learn?"
+  ],
+  "beats": [
+   "b12",
+   "b13"
+  ],
+  "sx": 150,
+  "sw": 1640,
+  "tag": "Full video: branch prediction, measured",
+  "thumb": {
+   "big": [
+    "THOUSANDS",
+    "OF GUESSES"
+   ],
+   "small": "memorised by the branch predictor",
+   "beat": "b13",
+   "at": 0.95
+  },
+  "description": "A random pattern of adds and skips, repeated: up to about 4,000 long, this laptop's branch predictor learns it (0.5 to 1.5 ns per number). At 16,000: 3.6 ns. At 32,000: 4.4 ns, the same as fully random data. From the full video on Under Test: \"Does sorted data still run faster?\". #programming #cpu #computerscience\n\nSubscribe: https://www.youtube.com/@UnderTestLab?sub_confirmation=1"
+ }
+]
